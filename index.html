@@ -29,7 +29,7 @@
     </script>
 
     <style>
-        /* Fix lỗi trình duyệt tự động zoom khi chọn ngày trên mobile */
+/* Fix lỗi trình duyệt tự động zoom khi chọn ngày trên mobile */
         @media screen and (max-width: 768px) {
             input, select {
                 font-size: 16px !important;
@@ -40,15 +40,16 @@
             touch-action: manipulation;
         }
         :root { scroll-behavior: smooth; }
-        
-        /* Hiệu ứng nền Hologram chuyển động mượt mà */
-        body { 
-            background: linear-gradient(125deg, #fffbeb, #fbcfe8, #bae6fd, #e9d5ff);
+
+        /* Theme Giáng Sinh A4 (Quà & Chuông): nền đỏ rượu - xanh thông - vàng ấm dịu mắt */
+        body {
+            background: linear-gradient(135deg, #fff8f6 0%, #ffe4e6 35%, #f0fdf4 70%, #fef3c7 100%);
             background-size: 400% 400%;
-            animation: gradientMove 16s ease infinite;
-            color: #1e1b4b; 
+            animation: xmasBgMove 18s ease infinite;
+            color: #1f2937;
+            overflow-x: hidden;
         }
-        @keyframes gradientMove {
+        @keyframes xmasBgMove {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
@@ -60,9 +61,9 @@
             p, label, input, select { font-size: 0.85rem !important; }
         }
 
-        /* Chữ phủ Gradient màu Hologram nổi bật */
+        /* Chữ tiêu đề nổi bật tone Giáng Sinh vàng kim - đỏ lễ hội */
         .mirror-text {
-            background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #3b82f6 100%);
+            background: linear-gradient(135deg, #fde047 0%, #fb7185 50%, #34d399 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             padding-bottom: 0.1em;
@@ -70,39 +71,103 @@
             display: inline-block;
         }
 
-        /* Định nghĩa các khối Glassmorphism kính mờ ngọc trai cao cấp */
-        .glass-btn { background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.5); display: flex; align-items: center; justify-content: center; }
-        .glass-box { 
-            background: rgba(255, 255, 255, 0.65); 
-            backdrop-filter: blur(20px); 
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.6); 
-            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.05);
+        /* Thẻ kính mờ A4 giữ độ tương phản tốt cho chữ & ảnh phòng */
+        .glass-btn {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(251, 191, 36, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .glass-box {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(225, 29, 72, 0.22);
+            box-shadow: 0 18px 36px rgba(159, 18, 57, 0.08);
+        }
+
+        /* Viền đèn Giáng Sinh nhấp nháy quanh khung trang (không chặn bấm) */
+        .xmas-light-frame {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 40;
+            border: 3px dashed rgba(225, 29, 72, 0.35);
+            box-shadow: inset 0 0 0 2px rgba(21, 128, 61, 0.2), inset 0 0 24px rgba(245, 158, 11, 0.16);
+            animation: xmasBorderPulse 2.4s ease-in-out infinite;
+        }
+        @keyframes xmasBorderPulse {
+            0%, 100% { opacity: 0.55; }
+            50% { opacity: 1; }
+        }
+
+        /* Dải Ông già Noel cưỡi xe tuần lộc chạy ngang đầu trang */
+        .santa-sleigh-track {
+            display: flex;
+            width: max-content;
+            animation: sleighGlide 22s linear infinite;
+            will-change: transform;
+        }
+        @keyframes sleighGlide {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0%); }
+        }
+
+        /* Cây thông nổi bật kiểu A5 ở nền trang */
+        .a5-pine-showcase {
+            position: fixed;
+            right: -18px;
+            bottom: 12px;
+            width: 170px;
+            opacity: 0.22;
+            pointer-events: none;
+            z-index: 1;
+            transform-origin: bottom center;
+            animation: pineGentleSway 5s ease-in-out infinite;
+        }
+        @media (min-width: 768px) {
+            .a5-pine-showcase {
+                right: 24px;
+                bottom: 20px;
+                width: 250px;
+                opacity: 0.28;
+            }
+        }
+        @keyframes pineGentleSway {
+            0%, 100% { transform: rotate(-1.5deg); }
+            50% { transform: rotate(1.5deg); }
+        }
+
+        /* Icon bay ngẫu nhiên khắp màn hình */
+        .roam-xmas-icon {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            user-select: none;
+            z-index: 20;
+            will-change: transform;
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.12));
         }
 
         .thumb-img { border: 2px solid transparent; cursor: pointer; transition: 0.3s; width: 65px; height: 45px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
-        .thumb-img.active { border-color: #ec4899; transform: scale(1.05); }
+        .thumb-img.active { border-color: #e11d48; transform: scale(1.05); }
 
         #review-container { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 1rem; }
         #review-container::-webkit-scrollbar { display: none; }
         .review-card { min-width: 100%; scroll-snap-align: start; }
         @media (min-width: 1024px) { .review-card { min-width: calc(33.333% - 0.7rem); } }
 
-        /* Hạt sáng lung linh hồng/tím bay trên nền sáng */
-        .star { position: absolute; background: #ec4899; border-radius: 50%; opacity: 0; animation: twinkle var(--duration) ease-in-out infinite; }
-        @keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(0.4); } 50% { opacity: 0.5; transform: scale(1.2); } }
-        
-        .moon-icon { position: absolute; color: rgba(139, 92, 246, 0.25); pointer-events: none; animation: floatUp var(--duration) linear infinite; opacity: 0; }
-        @keyframes floatUp { 0% { transform: translateY(100vh) rotate(0deg); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; } }
-
-        /* --- BÓNG CHAT LIÊN HỆ HOLOGRAM (ĐÃ DỜI SANG PHẢI & TINH GỌN) --- */
+        /* --- BÓNG CHAT LIÊN HỆ --- */
         .contact-hub-container { position: fixed; bottom: 30px; right: 20px; z-index: 9999; }
-        .hub-button { 
-            width: 60px; height: 60px; background: #ec4899; border-radius: 50%; 
-            display: flex; align-items: center; justify-content: center; color: white; 
-            box-shadow: 0 8px 25px rgba(236, 72, 153, 0.4); cursor: pointer; 
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
-            z-index: 10; border: 2px solid white;
+        .hub-button {
+            width: 60px; height: 60px; background: #e11d48; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; color: white;
+            box-shadow: 0 8px 25px rgba(225, 29, 72, 0.35); cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 10; border: 2px solid #fde68a;
             animation: ring-shake 4s infinite;
         }
         @keyframes ring-shake {
@@ -114,34 +179,34 @@
             100% { transform: rotate(0); }
         }
         .hub-button:active { transform: scale(0.9); }
-        
+
         .hub-menu { position: absolute; bottom: 75px; right: 0; display: flex; flex-direction: column; gap: 12px; opacity: 0; visibility: hidden; transition: all 0.4s ease; transform: translateY(20px); }
         .hub-menu.active { opacity: 1; visibility: visible; transform: translateY(0); }
-        
-        .hub-item { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; box-shadow: 0 4px 15px rgba(0,0,0,0.15); transition: all 0.2s; position: relative; border: 1px solid rgba(255,255,255,0.5); }
+
+        .hub-item { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; box-shadow: 0 4px 15px rgba(0,0,0,0.15); transition: all 0.2s; position: relative; border: 1px solid rgba(255,255,255,0.6); }
         .hub-item:hover { transform: scale(1.1) translateX(-5px); }
-        
-        .hub-item .label { position: absolute; right: 65px; background: #1e1b4b; color: white; padding: 6px 15px; border-radius: 8px; font-size: 13px; font-weight: 700; white-space: nowrap; opacity: 0; transition: 0.3s; pointer-events: none; border: 1px solid #ec4899; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+
+        .hub-item .label { position: absolute; right: 65px; background: #4c0519; color: #fef3c7; padding: 6px 15px; border-radius: 8px; font-size: 13px; font-weight: 700; white-space: nowrap; opacity: 0; transition: 0.3s; pointer-events: none; border: 1px solid #fbbf24; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
         .hub-item:hover .label { opacity: 1; }
 
         .bg-facebook { background: linear-gradient(135deg, #00B2FF, #006AFF); }
         .bg-hotline { background: linear-gradient(135deg, #FF4B2B, #FF416C); }
 
-        /* --- MAP SÁNG PHÙ HỢP GIAO DIỆN --- */
-        .map-container { position: relative; border-radius: 40px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.6); box-shadow: 0 20px 50px rgba(99, 102, 241, 0.05); background: #ffffff; }
-        .map-container iframe { 
-            width: 100%; height: 100%; filter: grayscale(0.1) opacity(0.9); 
-            transition: all 0.6s ease; 
+        /* --- MAP --- */
+        .map-container { position: relative; border-radius: 40px; overflow: hidden; border: 1px solid rgba(251, 191, 36, 0.5); box-shadow: 0 20px 50px rgba(159, 18, 57, 0.08); background: #ffffff; }
+        .map-container iframe {
+            width: 100%; height: 100%; filter: grayscale(0.05) opacity(0.95);
+            transition: all 0.6s ease;
         }
         .map-container:hover iframe { filter: grayscale(0) opacity(1); }
-        .map-overlay { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle, transparent 60%, rgba(255,255,255,0.2) 100%); }
+        .map-overlay { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle, transparent 65%, rgba(255,251,235,0.22) 100%); }
 
         @media screen and (min-width: 1024px) {
             .contact-hub-container {
                 bottom: auto !important;
                 right: auto !important;
             }
-            
+
             .contact-hub-container .hub-menu {
                 display: flex !important;
                 flex-direction: column !important;
@@ -157,7 +222,7 @@
             }
 
             .contact-hub-container .hub-item {
-                width: 60px !important;  
+                width: 60px !important;
                 height: 60px !important;
                 box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2) !important;
                 transform: none !important;
@@ -168,11 +233,11 @@
             }
 
             .contact-hub-container .hub-item img {
-                width: 34px !important; 
+                width: 34px !important;
                 height: auto !important;
             }
             .contact-hub-container .hub-item svg {
-                width: 28px !important; 
+                width: 28px !important;
                 height: 28px !important;
             }
 
@@ -185,9 +250,44 @@
             }
         }
     </style>
+    
 </head>
+    
 <body class="font-sans">
+<!-- Viền đèn Giáng Sinh nhấp nháy -->
+    <div class="xmas-light-frame" aria-hidden="true"></div>
 
+    <!-- Cây thông nổi bật kiểu A5 ở góc nền -->
+    <div class="a5-pine-showcase" aria-hidden="true">
+        <svg viewBox="0 0 220 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="110,12 145,75 75,75" fill="#15803d"/>
+            <polygon points="110,55 162,132 58,132" fill="#166534"/>
+            <polygon points="110,105 182,198 38,198" fill="#14532d"/>
+            <rect x="94" y="198" width="32" height="36" rx="4" fill="#78350f"/>
+            <circle cx="110" cy="14" r="8" fill="#facc15"/>
+            <circle cx="92" cy="64" r="5" fill="#f43f5e"/>
+            <circle cx="128" cy="68" r="5" fill="#fde047"/>
+            <circle cx="82" cy="120" r="6" fill="#fbbf24"/>
+            <circle cx="136" cy="116" r="6" fill="#fb7185"/>
+            <circle cx="72" cy="178" r="6" fill="#fde047"/>
+            <circle cx="112" cy="172" r="6" fill="#f43f5e"/>
+            <circle cx="150" cy="180" r="6" fill="#38bdf8"/>
+        </svg>
+    </div>
+
+    <!-- Container cho icon bay ngẫu nhiên khắp màn hình -->
+    <div id="lunar-container" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- Dải header Ông già Noel cưỡi xe tuần lộc (đặt trên thanh nav sticky) -->
+    <div class="relative z-[105] overflow-hidden bg-gradient-to-r from-rose-900 via-red-800 to-emerald-900 text-amber-100 border-b border-amber-300/40 py-1.5 text-xs md:text-sm font-semibold select-none">
+        <div class="santa-sleigh-track whitespace-nowrap">
+            <span class="mx-6 inline-flex items-center gap-2">🦌🛷🎅🏻🎁🔔 <span>MỪNG GIÁNG SINH • HẠ LINH HOTEL BÃI SAU VŨNG TÀU</span></span>
+            <span class="mx-6 inline-flex items-center gap-2">🦌🛷🎅🏻🎄✨ <span>NGHỈ DƯỠNG ẤM ÁP CUỐI NĂM • ĐẶT PHÒNG NGAY</span></span>
+            <span class="mx-6 inline-flex items-center gap-2">🦌🛷🎅🏻🎁🔔 <span>MỪNG GIÁNG SINH • HẠ LINH HOTEL BÃI SAU VŨNG TÀU</span></span>
+            <span class="mx-6 inline-flex items-center gap-2">🦌🛷🎅🏻🎄✨ <span>NGHỈ DƯỠNG ẤM ÁP CUỐI NĂM • ĐẶT PHÒNG NGAY</span></span>
+        </div>
+    </div>
+    
     <div id="lunar-container" class="fixed inset-0 pointer-events-none z-0"></div>
 
     <div class="contact-hub-container">
@@ -896,25 +996,72 @@
             } 
         });
 
-        // Tạo hiệu ứng sao lung linh & trăng bay mượt mà trên nền sáng
-        const lunarContainer = document.getElementById('lunar-container');
-        for (let i = 0; i < 40; i++) {
-            const s = document.createElement('div'); s.className = 'star';
-            const size = Math.random() * 2 + 1 + 'px';
-            s.style.width = size; s.style.height = size;
-            s.style.top = Math.random() * 100 + 'vh'; s.style.left = Math.random() * 100 + 'vw';
-            s.style.setProperty('--duration', Math.random() * 3 + 2 + 's');
-            lunarContainer.appendChild(s);
-        }
-        const icons = ['🌙', '⭐', '✨'];
-        setInterval(() => {
-            const icon = document.createElement('div'); icon.className = 'moon-icon';
-            icon.innerText = icons[Math.floor(Math.random() * icons.length)];
-            icon.style.left = Math.random() * 100 + 'vw';
-            icon.style.setProperty('--duration', Math.random() * 10 + 15 + 's');
-            lunarContainer.appendChild(icon);
-            setTimeout(() => icon.remove(), 25000);
-        }, 3000);
+// Hiệu ứng icon Giáng Sinh bay lượn ngẫu nhiên khắp màn hình bằng requestAnimationFrame
+        (function initRoamingChristmasIcons() {
+            const container = document.getElementById('lunar-container');
+            if (!container) return;
+
+            container.innerHTML = '';
+            const isMobileView = window.innerWidth < 768;
+            const iconCount = isMobileView ? 10 : 18;
+            const xmasIcons = ['❄️', '🎁', '🔔', '🎄', '✨', '🦌'];
+
+            let vw = window.innerWidth;
+            let vh = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                vw = window.innerWidth;
+                vh = window.innerHeight;
+            });
+
+            const particles = Array.from({ length: iconCount }, () => {
+                const el = document.createElement('div');
+                el.className = 'roam-xmas-icon';
+                const symbol = xmasIcons[Math.floor(Math.random() * xmasIcons.length)];
+                el.textContent = symbol;
+                const fontSize = isMobileView
+                    ? Math.floor(Math.random() * 8) + 14
+                    : Math.floor(Math.random() * 10) + 18;
+                el.style.fontSize = `${fontSize}px`;
+                el.style.opacity = (Math.random() * 0.35 + 0.35).toFixed(2);
+                container.appendChild(el);
+
+                const angle = Math.random() * Math.PI * 2;
+                const speed = (Math.random() * 0.55 + 0.35) * (isMobileView ? 0.8 : 1);
+
+                return {
+                    el,
+                    x: Math.random() * Math.max(vw - 40, 100),
+                    y: Math.random() * Math.max(vh - 40, 100),
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    rot: Math.random() * 360,
+                    vRot: (Math.random() - 0.5) * 1.4,
+                    phase: Math.random() * Math.PI * 2
+                };
+            });
+
+            function step(now) {
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    const wave = Math.sin(now * 0.0012 + p.phase) * 0.25;
+                    p.x += p.vx + wave;
+                    p.y += p.vy + Math.cos(now * 0.001 + p.phase) * 0.2;
+                    p.rot += p.vRot;
+
+                    const margin = 36;
+                    if (p.x < -margin) p.x = vw + margin * 0.5;
+                    if (p.x > vw + margin) p.x = -margin * 0.5;
+                    if (p.y < -margin) p.y = vh + margin * 0.5;
+                    if (p.y > vh + margin) p.y = -margin * 0.5;
+
+                    p.el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0) rotate(${p.rot.toFixed(1)}deg)`;
+                }
+                requestAnimationFrame(step);
+            }
+
+            requestAnimationFrame(step);
+        })();
     </script>
 </body>
 </html>
