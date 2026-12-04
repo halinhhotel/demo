@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <link rel="icon" type="image/png" href="https://i.ibb.co/7P4VBnq/Logo-2.jpg">
+    <link rel="icon" type="image/png" href="./images/Logo.webp">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
     <title>Hạ Linh Hotel - Bãi Sau Vũng Tàu Gần Biển</title>
@@ -30,15 +30,15 @@
 
     <style>
         /* Fix lỗi trình duyệt tự động zoom khi chọn ngày trên mobile */
-@media screen and (max-width: 768px) {
-    input, select {
-        font-size: 16px !important;
-    }
-}
+        @media screen and (max-width: 768px) {
+            input, select {
+                font-size: 16px !important;
+            }
+        }
         input, select, textarea {
-        font-size: 16px !important;
-        touch-action: manipulation;
-    }
+            font-size: 16px !important;
+            touch-action: manipulation;
+        }
         :root { scroll-behavior: smooth; }
         
         /* Hiệu ứng nền Hologram chuyển động mượt mà */
@@ -95,7 +95,7 @@
         .moon-icon { position: absolute; color: rgba(139, 92, 246, 0.25); pointer-events: none; animation: floatUp var(--duration) linear infinite; opacity: 0; }
         @keyframes floatUp { 0% { transform: translateY(100vh) rotate(0deg); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; } }
 
-/* --- BÓNG CHAT LIÊN HỆ HOLOGRAM (ĐÃ DỜI SANG PHẢI & TINH GỌN) --- */
+        /* --- BÓNG CHAT LIÊN HỆ HOLOGRAM (ĐÃ DỜI SANG PHẢI & TINH GỌN) --- */
         .contact-hub-container { position: fixed; bottom: 30px; right: 20px; z-index: 9999; }
         .hub-button { 
             width: 60px; height: 60px; background: #ec4899; border-radius: 50%; 
@@ -115,7 +115,7 @@
         }
         .hub-button:active { transform: scale(0.9); }
         
-        .hub-menu { position: absolute; bottom: 75px; right: 0; display: flex; flex-direction: column; gap: 15px; opacity: 0; visibility: hidden; transition: all 0.4s ease; transform: translateY(20px); }
+        .hub-menu { position: absolute; bottom: 75px; right: 0; display: flex; flex-direction: column; gap: 12px; opacity: 0; visibility: hidden; transition: all 0.4s ease; transform: translateY(20px); }
         .hub-menu.active { opacity: 1; visibility: visible; transform: translateY(0); }
         
         .hub-item { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; box-shadow: 0 4px 15px rgba(0,0,0,0.15); transition: all 0.2s; position: relative; border: 1px solid rgba(255,255,255,0.5); }
@@ -136,11 +136,7 @@
         .map-container:hover iframe { filter: grayscale(0) opacity(1); }
         .map-overlay { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle, transparent 60%, rgba(255,255,255,0.2) 100%); }
 
-/* ==========================================================================
-           BẢN WEB DESKTOP (TỪ 1024PX TRỞ LÊN): BUNG NÚT RA LỀ PHẢI, CANH GIỮA, ICON TO
-           ========================================================================== */
         @media screen and (min-width: 1024px) {
-            /* 1. Ép menu luôn hiển thị dọc, găm cố định vào chính giữa lề phải màn hình */
             .contact-hub-container {
                 bottom: auto !important;
                 right: auto !important;
@@ -156,11 +152,10 @@
                 bottom: auto !important;
                 opacity: 1 !important;
                 visibility: visible !important;
-                gap: 20px !important; /* Khoảng cách thoáng giữa các nút liên hệ */
+                gap: 20px !important;
                 z-index: 9999 !important;
             }
 
-            /* 2. Thiết kế các vòng tròn nút to ra trông chuyên nghiệp hơn */
             .contact-hub-container .hub-item {
                 width: 60px !important;  
                 height: 60px !important;
@@ -168,12 +163,10 @@
                 transform: none !important;
             }
 
-            /* Hiệu ứng hover phóng to nhẹ khi rê chuột vào */
             .contact-hub-container .hub-item:hover {
                 transform: scale(1.15) !important;
             }
 
-            /* Làm cho các icon logo (Zalo, FB, Hotline) bên trong to rõ hơn */
             .contact-hub-container .hub-item img {
                 width: 34px !important; 
                 height: auto !important;
@@ -183,12 +176,10 @@
                 height: 28px !important;
             }
 
-            /* Đẩy nhãn chữ sang bên trái nút một chút để không đè lên icon */
             .contact-hub-container .hub-item .label {
                 right: 75px !important;
             }
 
-            /* 3. ẨN HOÀN TOÀN NÚT TRÒN TỔNG MÀU HỒNG (Vì bản Web đã bày sẵn các nút rồi) */
             .contact-hub-container .hub-button {
                 display: none !important;
             }
@@ -199,24 +190,28 @@
 
     <div id="lunar-container" class="fixed inset-0 pointer-events-none z-0"></div>
 
-<div class="contact-hub-container">
+    <div class="contact-hub-container">
         <div class="hub-button" onclick="toggleHub()" id="hubMainBtn" title="Liên hệ hỗ trợ">
             <svg id="hubIcon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
         </div>
         <div class="hub-menu" id="hubMenu">
-            <!-- Nút 1: Zalo -->
-            <a href="https://zalo.me/4440001427389110674" target="_blank" class="hub-item" style="background-color: #0068ff;">
+            <a href="https://zalo.me/0365203109" target="_blank" class="hub-item" style="background-color: #0068ff;">
                 <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" class="w-[28px]" alt="Zalo">
                 <span class="label">Zalo Chat</span>
             </a>
 
-            <!-- Nút 2: Facebook -->
-            <a href="https://www.facebook.com/halinhhotelvt/" target="_blank" class="hub-item" style="background-color: #1877F2;">
+            <a href="https://www.facebook.com/halinhhotelbaisau/" target="_blank" class="hub-item" style="background-color: #1877F2;">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="white"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
                 <span class="label">Facebook</span>
             </a>
 
-            <!-- Nút 3: Hotline -->
+            <a href="https://www.tiktok.com/@halinhhotelvt" target="_blank" class="hub-item" style="background-color: #000000;">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="white">
+                <path d="M12.525.02c1.31.01 2.61-.01 3.91.02.08 1.53.63 3.02 1.63 4.17A7.338 7.338 0 0 0 22.31 6.1c-.01 1.34.01 2.68-.02 4.02-1.53-.01-3.05-.48-4.32-1.34-.14-.1-.28-.21-.41-.32v6.43a7.135 7.135 0 0 1-5.18 6.94 7.195 7.195 0 0 1-8.15-3.32A7.14 7.14 0 0 1 5.86 11a7.132 7.132 0 0 1 6.66-3.89V11.2a3.11 3.11 0 0 0-3.37 3.2 3.125 3.125 0 0 0 3.12 3.11 3.116 3.116 0 0 0 3.13-3.12V0c.37.01.75.01 1.125.02z"/>
+                </svg>
+                <span class="label" data-i18n="hub_tiktok">TikTok</span>
+            </a>
+            
             <a href="tel:0365203109" class="hub-item bg-hotline">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                 <span class="label">Hotline: 0365 203 109</span>
@@ -228,10 +223,10 @@
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
     </button>
 
-<nav class="sticky top-0 z-[100] bg-white/25 backdrop-blur-md border-b border-white/40 shadow-[0_4px_30px_rgba(0,0,0,0.03)] text-indigo-950">
-    <div class="max-w-7xl mx-auto px-4 flex justify-between h-16 md:h-20 items-center">
-<a href="#" class="flex items-center space-x-2 h-full group">
-                <img src="https://i.ibb.co/99W7MMhr/Logo-tach-nen-2.png" alt="Hạ Linh Hotel Logo" class="h-10 md:h-14 w-auto object-contain transition-transform group-hover:scale-105">
+    <nav class="sticky top-0 z-[100] bg-white/25 backdrop-blur-md border-b border-white/40 shadow-[0_4px_30px_rgba(0,0,0,0.03)] text-indigo-950">
+        <div class="max-w-7xl mx-auto px-4 flex justify-between h-16 md:h-20 items-center">
+            <a href="#" class="flex items-center space-x-2 h-full group">
+                <img src="./images/Logo.webp" alt="Hạ Linh Hotel Logo" class="h-10 md:h-14 w-auto object-contain transition-transform group-hover:scale-105">
                 <span class="text-lg md:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-600 tracking-tighter uppercase font-lucky">HẠ LINH HOTEL</span>
             </a>
             
@@ -245,131 +240,185 @@
                     <img id="flag-icon" src="https://flagcdn.com/w20/vn.png" class="w-4 h-3 object-cover rounded-[2px]"> 
                     <span id="lang-text">VI</span>
                 </button>
-                <a href="https://zalo.me/4440001427389110674" target="_blank" class="bg-gradient-to-r from-pink-500 to-purple-600 text-white px-4 py-2 rounded-xl font-bold text-sm hidden md:block" data-i18n="btn_book">ĐẶT NGAY</a>
+                <a href="https://zalo.me/0365203109" target="_blank" class="bg-gradient-to-r from-pink-500 to-purple-600 text-white px-4 py-2 rounded-xl font-bold text-sm hidden md:block" data-i18n="btn_book">ĐẶT NGAY</a>
             </div>
         </div>
     </nav>
 
-    <section class="relative h-[60vh] md:h-[70vh] flex items-center justify-center text-center px-4 overflow-hidden">
-        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=2070" class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-luminosity">
-        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-white/30"></div>
-        <div class="relative z-10">
-            <h1 class="text-4xl md:text-9xl font-black mirror-text tracking-tighter font-lucky">HẠ LINH HOTEL</h1>
-            <div class="mt-4 space-y-2">
-                <p class="text-lg md:text-3xl italic text-purple-600 font-bold" data-i18n="hero_sub">
+    <section class="relative min-h-[75vh] md:min-h-[100vh] flex items-center justify-center text-center px-4 overflow-hidden bg-slate-950 pb-10 md:pb-0">
+        <img src="./images/Mat tien.webp" class="block md:hidden absolute inset-0 w-full h-full object-contain object-bottom opacity-25 mix-blend-lighten transition-all duration-500">
+        <img src="./images/Mat tien - ngang.webp" class="hidden md:block absolute inset-0 w-full h-full object-cover object-[center_35%] opacity-25 mix-blend-lighten transition-all duration-500">
+        <div class="absolute inset-0 bg-gradient-to-b from-slate-950/90 via-slate-950/40 to-white/5"></div>
+        <div class="relative z-10 max-w-4xl mx-auto flex flex-col items-center justify-center space-y-4 md:space-y-6 px-4 mt-6 md:mt-2">
+            <h1 class="text-4xl md:text-7xl font-black mirror-text tracking-tighter font-lucky drop-shadow-2xl break-words whitespace-normal leading-tight">
+                HẠ LINH HOTEL
+            </h1>
+            
+            <div class="space-y-3 md:space-y-4">
+                <p class="text-lg md:text-3xl italic text-pink-400 font-extrabold tracking-wide drop-shadow" data-i18n="hero_sub">
                     "Nghỉ ngơi êm ái - Trọn vẹn niềm vui"
                 </p>
-                <p class="text-xs md:text-base font-semibold text-indigo-950/60 uppercase tracking-widest" data-i18n="header_sub">Khách sạn giá tốt tại Bãi sau Vũng Tàu</p>
+                <p class="text-[10px] md:text-sm font-bold text-slate-300 uppercase tracking-widest block bg-indigo-900/70 max-w-max mx-auto px-4 py-1.5 rounded-full backdrop-blur-md border border-white/10 shadow-sm" data-i18n="header_sub">
+                    Khách sạn giá tốt tại Bãi sau Vũng Tàu
+                </p>
             </div>
         </div>
     </section>
 
-   <section id="rooms" class="py-12 md:py-20 max-w-7xl mx-auto px-4 relative z-10">
+<section id="rooms" class="py-12 md:py-20 max-w-7xl mx-auto px-4 relative z-10">
         <div class="mb-10 md:mb-16 text-center">
             <h2 class="text-3xl md:text-6xl font-extrabold text-indigo-950 mb-4 md:mb-6 tracking-tight" data-i18n="rooms_title">Hạng Phòng</h2>
-            <div class="inline-block bg-rose-50 border border-rose-200 px-4 md:px-6 py-2 md:py-3 rounded-xl md:rounded-2xl shadow-sm">
-                <p class="text-rose-600 font-bold text-xs md:text-base" data-i18n="price_alert">⚠️ Giá ngày thường, thay đổi vào Cuối tuần & Lễ/Tết</p>
+            
+            <div class="flex flex-col items-center justify-center gap-3.5">
+                <div class="inline-block bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 text-white px-8 py-3 rounded-full shadow-lg shadow-purple-500/20 border border-white/20 transition-all duration-300 hover:scale-105">
+                    <p class="font-extrabold text-xs md:text-sm tracking-wide uppercase flex flex-col items-center justify-center text-center" data-i18n="direct_booking_alert">
+                        🎁 GIÁ GIẢM DỊP CUỐI NĂM
+                        <span class="normal-case lowercase italic font-medium block mt-0.5 opacity-90 text-[10px] md:text-[11px] leading-none">
+                            (giá bên dưới là giá đã giảm)
+                        </span>
+                    </p>
+                </div>
+
+                <div class="inline-block bg-rose-50 border border-rose-200 px-4 py-1.5 rounded-full shadow-sm">
+                    <p class="text-rose-600 font-bold text-[11px] md:text-xs" data-i18n="price_alert">
+                        ⚠️ Giá áp dụng ngày thường, thay đổi vào Cuối tuần & Lễ/Tết
+                    </p>
+                </div>
             </div>
         </div>
-
+    
         <div class="grid gap-12 md:gap-16">
-            <!-- PHÒNG ĐÔI TIÊU CHUẨN -->
+
+            <!-- PHÒNG ĐÔI TIẾT KIỆM -->
             <div class="glass-box rounded-[30px] md:rounded-[40px] overflow-hidden grid lg:grid-cols-2 hover:shadow-2xl hover:-translate-y-1 transition-all duration-500">
                 <div class="p-4 md:p-8 space-y-4">
-                    <div class="h-[250px] md:h-[350px] overflow-hidden rounded-2xl md:rounded-3xl shadow-inner">
-                        <img id="img-new" src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800" class="w-full h-full object-cover">
+                    <div class="h-[250px] md:h-[380px] overflow-hidden rounded-2xl md:rounded-3xl shadow-inner bg-gray-100">
+                        <img id="img-new" src="./images/1G-101.webp" class="w-full h-full object-contain bg-slate-900/5 transition-all duration-300" loading="lazy">
                     </div>
                     <div class="flex gap-2 overflow-x-auto pb-2">
-                        <img onclick="changeImg('new', this.src, this)" src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=400" class="thumb-img active">
-                        <img onclick="changeImg('new', this.src, this)" src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=400" class="thumb-img">
+                        <img onclick="changeImg('new', './images/1G-101.webp', this)" src="./images/1G-101.webp" class="thumb-img active" loading="lazy">
+                        <img onclick="changeImg('new', './images/1G-101_3.webp', this)" src="./images/1G-101_3.webp" class="thumb-img" loading="lazy">
+                        <img onclick="changeImg('new', './images/1G-101_4.webp', this)" src="./images/1G-101_4.webp" class="thumb-img" loading="lazy">
+                        <img onclick="changeImg('new', './images/1G-201.webp', this)" src="./images/1G-201.webp" class="thumb-img" loading="lazy">
+                        <img onclick="changeImg('new', './images/1G-201_2.webp', this)" src="./images/1G-201_2.webp" class="thumb-img" loading="lazy">
+                        <img onclick="changeImg('new', './images/1G-301.webp', this)" src="./images/1G-301.webp" class="thumb-img" loading="lazy">
+                        <img onclick="changeImg('new', './images/1G-301_2.webp', this)" src="./images/1G-301_2.webp" class="thumb-img" loading="lazy">
+                        <img onclick="changeImg('new', './images/1G-301_3.webp', this)" src="./images/1G-301_3.webp" class="thumb-img" loading="lazy">
+                        <img onclick="changeImg('new', './images/1G-301_4.webp', this)" src="./images/1G-301_4.webp" class="thumb-img" loading="lazy">
                     </div>
                 </div>
+                
                 <div class="p-6 md:p-12 flex flex-col justify-center">
-                    <h3 class="text-3xl font-extrabold text-indigo-950" data-i18n="r1_name">Phòng Đôi Tiêu Chuẩn</h3>
+                    <h3 class="text-3xl font-extrabold text-indigo-950" data-i18n="r1_name">Phòng Đôi Tiết Kiệm</h3>
                     <p class="text-purple-600 font-bold mt-2 text-sm uppercase tracking-wide" data-i18n="r1_type">Phòng 1 Giường Đôi</p>
                     <div class="my-6 h-px bg-indigo-100 w-full"></div>
                     <div class="flex justify-between items-end">
                         <div class="text-slate-500 text-sm font-medium space-y-1">
                             <div>👥 2 <span data-i18n="guests">Người lớn</span></div>
-                            <div>📐 14m²</div>
+                            <div>📐 13m²</div>
                         </div>
                         <div class="text-right">
-                            <div class="text-3xl md:text-5xl font-black text-indigo-950 tracking-tight">250k</div>
+                            <div class="text-xs md:text-sm text-slate-400 line-through font-medium mb-1" data-i18n="r1_old_price">250k</div>
+                            <div class="text-3xl md:text-5xl font-black text-indigo-950 tracking-tight">200k</div>
                             <div class="text-[10px] text-pink-600 font-bold uppercase tracking-wider mt-1" data-i18n="weekday">Ngày thường</div>
                         </div>
                     </div>
-                    <button onclick="selectRoom('Phòng Đôi Tiêu Chuẩn')" class="mt-8 border border-purple-200 text-purple-700 bg-white/50 py-4 rounded-2xl font-bold hover:bg-gradient-to-r hover:from-pink-500 hover:to-purple-600 hover:text-white hover:border-transparent transition-all duration-300 text-sm shadow-sm" data-i18n="btn_choose">CHỌN PHÒNG</button>
+                    <button onclick="selectRoom('Phòng Đôi Tiết Kiệm')" class="mt-8 border border-purple-200 text-purple-700 bg-white/50 py-4 rounded-2xl font-bold hover:bg-gradient-to-r hover:from-pink-500 hover:to-purple-600 hover:text-white hover:border-transparent transition-all duration-300 text-sm shadow-sm" data-i18n="btn_choose">CHỌN PHÒNG</button>
                 </div>
             </div>
 
-            <!-- PHÒNG BỐN TIÊU CHUẨN (ĐÃ SỬA LỖI THIẾU THẺ ĐÓNG DIV) -->
+            <!-- PHÒNG ĐÔI TIÊU CHUẨN (PHỔ BIẾN NHẤT) -->
             <div class="glass-box rounded-[30px] md:rounded-[40px] overflow-hidden grid lg:grid-cols-2 border-2 border-pink-400/70 relative shadow-xl shadow-pink-500/5 hover:shadow-2xl hover:-translate-y-1 transition-all duration-500">
                 <div class="absolute top-6 left-6 z-20 bg-gradient-to-r from-pink-500 to-purple-600 text-white px-4 py-1.5 rounded-full text-[10px] font-black tracking-widest shadow-md" data-i18n="popular">PHỔ BIẾN NHẤT</div>
+                
                 <div class="p-4 md:p-8 space-y-4">
-                    <div class="h-[250px] md:h-[350px] overflow-hidden rounded-2xl md:rounded-3xl shadow-inner">
-                        <img id="img-half" src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=800" class="w-full h-full object-cover">
+                    <div class="h-[250px] md:h-[350px] overflow-hidden rounded-2xl md:rounded-3xl shadow-inner bg-gray-100 flex items-center justify-center">
+                        <img id="img-half" src="./images/1G-102.webp" class="w-full h-full object-contain bg-slate-900/5 transition-all duration-300" loading="lazy">
                     </div>
+                    
                     <div class="flex gap-2 overflow-x-auto pb-2">
-                        <img onclick="changeImg('half', this.src, this)" src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=400" class="thumb-img active">
-                        <img onclick="changeImg('half', this.src, this)" src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=400" class="thumb-img">
+                        <img onclick="changeImg('half', './images/1G-102.webp', this)" src="./images/1G-102.webp" class="thumb-img active" loading="lazy">
+                        <img onclick="changeImg('half', './images/1G-102_2.webp', this)" src="./images/1G-102_2.webp" class="thumb-img" loading="lazy">
+                        <img onclick="changeImg('half', './images/1G-103.webp', this)" src="./images/1G-103.webp" class="thumb-img active" loading="lazy">
+                        <img onclick="changeImg('half', './images/1G-103_2.webp', this)" src="./images/1G-103_2.webp" class="thumb-img" loading="lazy">
+                        <img onclick="changeImg('half', './images/1G-104.webp', this)" src="./images/1G-104.webp" class="thumb-img" loading="lazy">
+                        <img onclick="changeImg('half', './images/1G-104_3.webp', this)" src="./images/1G-104_3.webp" class="thumb-img" loading="lazy">
+                        <img onclick="changeImg('half', './images/1G-105.webp', this)" src="./images/1G-105.webp" class="thumb-img" loading="lazy">
+                        <img onclick="changeImg('half', './images/1G-105_3.webp', this)" src="./images/1G-105_3.webp" class="thumb-img" loading="lazy">
+                        <img onclick="changeImg('half', './images/1G-106.webp', this)" src="./images/1G-106.webp" class="thumb-img" loading="lazy">
+                        <img onclick="changeImg('half', './images/1G-106_3.webp', this)" src="./images/1G-106_3.webp" class="thumb-img" loading="lazy">
+                        <img onclick="changeImg('half', './images/1G-204.webp', this)" src="./images/1G-204.webp" class="thumb-img" loading="lazy">
+                        <img onclick="changeImg('half', './images/1G-205.webp', this)" src="./images/1G-205.webp" class="thumb-img" loading="lazy">
+                        <img onclick="changeImg('half', './images/1G-205_4.webp', this)" src="./images/1G-205_4.webp" class="thumb-img" loading="lazy">
+                        <img onclick="changeImg('half', './images/1G-302.webp', this)" src="./images/1G-302.webp" class="thumb-img" loading="lazy">
+                        <img onclick="changeImg('half', './images/1G-302_3.webp', this)" src="./images/1G-302_3.webp" class="thumb-img" loading="lazy">
                     </div>
                 </div>
+                
                 <div class="p-6 md:p-12 flex flex-col justify-center">
-                    <h3 class="text-3xl font-extrabold text-indigo-950" data-i18n="r2_name">Phòng Bốn Tiêu Chuẩn</h3>
-                    <p class="font-black mt-2 text-sm uppercase tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-600 inline-block" data-i18n="r2_type">Phòng 2 Giường Đôi</p>
+                    <h3 class="text-3xl font-extrabold text-indigo-950" data-i18n="r2_name">Phòng Đôi Tiêu Chuẩn</h3>
+                    <p class="font-black mt-2 text-sm uppercase tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-600 inline-block" data-i18n="r2_type">Phòng 1 Giường Đôi</p>
                     <div class="my-6 h-px bg-indigo-100 w-full"></div>
                     <div class="flex justify-between items-end">
                         <div class="text-slate-500 text-sm font-medium space-y-1">
-                            <div>👥 4 <span data-i18n="guests">Người lớn</span></div>
-                            <div>📐 18m²</div>
+                            <div>👥 2 <span data-i18n="guests">Người lớn</span></div>
+                            <div>📐 16m²</div>
                         </div>
                         <div class="text-right">
-                            <div class="text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-600 tracking-tight">450k</div>
+                            <div class="text-xs md:text-sm text-slate-400 line-through font-medium mb-1" data-i18n="r2_old_price">300k</div>
+                            <div class="text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-600 tracking-tight">240k</div>
                             <div class="text-[10px] text-pink-600 font-bold uppercase tracking-wider mt-1" data-i18n="weekday">Ngày thường</div>
                         </div>
                     </div>
-                    <button onclick="selectRoom('Phòng Bốn Tiêu Chuẩn')" class="mt-8 bg-gradient-to-r from-pink-500 to-purple-600 text-white py-5 rounded-2xl font-black text-lg hover:opacity-95 hover:scale-[1.01] transition-all duration-300 shadow-lg shadow-purple-500/20 uppercase tracking-wider" data-i18n="btn_book_now">ĐẶT PHÒNG NGAY</button>
+                    <button onclick="selectRoom('Phòng Đôi Tiêu Chuẩn')" class="mt-8 bg-gradient-to-r from-pink-500 to-purple-600 text-white py-5 rounded-2xl font-black text-lg hover:opacity-95 hover:scale-[1.01] transition-all duration-300 shadow-lg shadow-purple-500/20 uppercase tracking-wider" data-i18n="btn_book_now">ĐẶT PHÒNG NGAY</button>
                 </div>
             </div>
 
-            <!-- PHÒNG GIA ĐÌNH DELUXE -->
+            <!-- PHÒNG GIA ĐÌNH TIÊU CHUẨN -->
             <div class="glass-box rounded-[30px] md:rounded-[40px] overflow-hidden grid lg:grid-cols-2 hover:shadow-2xl hover:-translate-y-1 transition-all duration-500">
                 <div class="p-4 md:p-8 space-y-4">
-                    <div class="h-[250px] md:h-[350px] overflow-hidden rounded-2xl md:rounded-3xl shadow-md">
-                        <img id="img-full" src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=800" class="w-full h-full object-cover">
+                    <div class="h-[250px] md:h-[350px] overflow-hidden rounded-2xl md:rounded-3xl shadow-inner bg-gray-100 flex items-center justify-center">
+                        <img id="img-full" src="./images/2G-202_2.webp" class="w-full h-full object-contain bg-slate-900/5 transition-all duration-300" loading="lazy">
                     </div>
                     <div class="flex gap-2 overflow-x-auto pb-2">
-                        <img onclick="changeImg('full', this.src, this)" src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=400" class="thumb-img active">
-                        <img onclick="changeImg('full', this.src, this)" src="https://images.unsplash.com/photo-1582719478250-c89cae4df85b?w=400" class="thumb-img">
+                        <img onclick="changeImg('full', './images/2G-202_2.webp', this)" src="./images/2G-202_2.webp" class="thumb-img" loading="lazy">
+                        <img onclick="changeImg('full', './images/2G-202_3.webp', this)" src="./images/2G-202_3.webp" class="thumb-img" loading="lazy">
+                        <img onclick="changeImg('full', './images/2G-202_4.webp', this)" src="./images/2G-202_4.webp" class="thumb-img" loading="lazy">
+                        <img onclick="changeImg('full', './images/2G-203_2.webp', this)" src="./images/2G-203_2.webp" class="thumb-img" loading="lazy">
+                        <img onclick="changeImg('full', './images/2G-203_3.webp', this)" src="./images/2G-203_3.webp" class="thumb-img" loading="lazy">
+                        <img onclick="changeImg('full', './images/2G-203_4.webp', this)" src="./images/2G-203_4.webp" class="thumb-img" loading="lazy">
                     </div>
                 </div>
                 <div class="p-6 md:p-12 flex flex-col justify-center">
-                    <h3 class="text-3xl font-extrabold text-indigo-950" data-i18n="r3_name">Phòng Gia Đình Deluxe</h3>
-                    <p class="text-purple-600 font-bold mt-2 text-sm uppercase tracking-wide" data-i18n="r3_type">Phòng Lớn Cho Gia Đình - 2 Giường Đôi</p>
+                    <h3 class="text-3xl font-extrabold text-indigo-950" data-i18n="r3_name">Phòng Gia Đình Tiêu Chuẩn</h3>
+                    <p class="text-purple-600 font-bold mt-2 text-sm uppercase tracking-wide" data-i18n="r3_type">Phòng Cho Gia Đình - 2 Giường Đôi</p>
                     <div class="my-6 h-px bg-indigo-100 w-full"></div>
                     <div class="flex justify-between items-end">
                         <div class="text-slate-500 text-sm font-medium space-y-1">
                             <div>👥 4 <span data-i18n="guests">Người lớn</span></div>
-                            <div>📐 22m²</div>
+                            <div>📐 20m²</div>
                         </div>
                         <div class="text-right">
-                            <div class="text-3xl md:text-5xl font-black text-indigo-950 tracking-tight">500k</div>
-                            <div class="text-[10px] text-indigo-950/50 font-bold uppercase tracking-wider mt-1" data-i18n="weekday">Ngày thường</div>
+                            <div class="text-xs md:text-sm text-slate-400 line-through font-medium mb-1" data-i18n="r3_old_price">450k</div>
+                            <div class="text-3xl md:text-5xl font-black text-indigo-950 tracking-tight">350k</div>
+                            <div class="text-[10px] text-pink-600 font-bold uppercase tracking-wider mt-1" data-i18n="weekday">Ngày thường</div>
                         </div>
                     </div>
-                <button onclick="selectRoom('Phòng Gia Đình Deluxe')" class="mt-8 border border-purple-200 text-purple-700 bg-white/50 py-4 rounded-2xl font-bold hover:bg-gradient-to-r hover:from-pink-500 hover:to-purple-600 hover:text-white hover:border-transparent transition-all duration-300 text-sm shadow-sm" data-i18n="btn_choose">CHỌN PHÒNG</button>
+                    <button onclick="selectRoom('Phòng Gia Đình Tiêu Chuẩn')" class="mt-8 border border-purple-200 text-purple-700 bg-white/50 py-4 rounded-2xl font-bold hover:bg-gradient-to-r hover:from-pink-500 hover:to-purple-600 hover:text-white hover:border-transparent transition-all duration-300 text-sm shadow-sm" data-i18n="btn_choose">CHỌN PHÒNG</button>
                 </div>
             </div>
 
             <!-- PHÒNG ĐẠI GIA ĐÌNH -->
             <div class="glass-box rounded-[30px] md:rounded-[40px] overflow-hidden grid lg:grid-cols-2 hover:shadow-2xl hover:-translate-y-1 transition-all duration-500">
                 <div class="p-4 md:p-8 space-y-4">
-                    <div class="h-[250px] md:h-[350px] overflow-hidden rounded-2xl md:rounded-3xl shadow-inner">
-                        <img id="img-supernova" src="https://images.unsplash.com/photo-1591088398332-8a7791972843?w=800" class="w-full h-full object-cover">
+                    <div class="h-[250px] md:h-[350px] overflow-hidden rounded-2xl md:rounded-3xl shadow-inner bg-gray-100 flex items-center justify-center">
+                        <img id="img-supernova" src="./images/3G-304.webp" class="w-full h-full object-contain bg-slate-900/5 transition-all duration-300" loading="lazy">
                     </div>
                     <div class="flex gap-2 overflow-x-auto pb-2">
-                        <img onclick="changeImg('supernova', this.src, this)" src="https://images.unsplash.com/photo-1591088398332-8a7791972843?w=400" class="thumb-img active">
-                        <img onclick="changeImg('supernova', this.src, this)" src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=400" class="thumb-img">
+                        <img onclick="changeImg('supernova', './images/3G-304.webp', this)" src="./images/3G-304.webp" class="thumb-img active" loading="lazy">
+                        <img onclick="changeImg('supernova', './images/3G-304_2.webp', this)" src="./images/3G-304_2.webp" class="thumb-img" loading="lazy">
+                        <img onclick="changeImg('supernova', './images/3G-304_3.webp', this)" src="./images/3G-304_3.webp" class="thumb-img" loading="lazy">
+                        <img onclick="changeImg('supernova', './images/3G-304_4.webp', this)" src="./images/3G-304_4.webp" class="thumb-img" loading="lazy">
                     </div>
                 </div>
                 <div class="p-6 md:p-12 flex flex-col justify-center">
@@ -382,7 +431,8 @@
                             <div>📐 26m²</div>
                         </div>
                         <div class="text-right">
-                            <div class="text-3xl md:text-5xl font-black text-indigo-950 tracking-tight">650k</div>
+                            <div class="text-xs md:text-sm text-slate-400 line-through font-medium mb-1" data-i18n="r4_old_price">550k</div>
+                            <div class="text-3xl md:text-5xl font-black text-indigo-950 tracking-tight">450k</div>
                             <div class="text-[10px] text-pink-600 font-bold uppercase tracking-wider mt-1" data-i18n="weekday">Ngày thường</div>
                         </div>
                     </div>
@@ -392,50 +442,38 @@
         </div>
     </section>
     
-<section id="offers" class="py-12 md:py-20 max-w-7xl mx-auto px-4 relative z-10">
-    <div class="mb-10 text-center">
-        <h2 class="text-3xl md:text-6xl font-extrabold text-indigo-950 mb-4 tracking-tight" data-i18n="offers_title">Ưu Đãi Đa Dạng</h2>
-        <p class="text-purple-600 font-bold text-sm uppercase tracking-wide" data-i18n="offers_sub">Lựa chọn ưu đãi phù hợp để được giá tốt!</p>
-    </div>
-
-<div class="grid grid-cols-1 md:grid-cols-2 gap-8 justify-center items-stretch">
-        <div class="glass-box rounded-[30px] p-6 md:p-8 border-l-4 border-pink-500 flex flex-col justify-between hover:shadow-xl transition-all duration-300">
-            <div>
-                <div class="inline-block bg-pink-100 text-pink-600 font-black text-xs px-3 py-1 rounded-full mb-4" data-i18n="badge_direct">ĐANG DIỄN RA</div>
-                <h3 class="text-2xl font-bold text-indigo-950 mb-3" data-i18n="promo1_title">Ưu Đãi Đặt Phòng Trực Tiếp</h3>
-                <p class="text-slate-600 text-sm leading-relaxed mb-6" data-i18n="promo1_desc">Giảm ngay 10% tiền phòng khi đặt qua Zalo/Facebook/Hotline. Lưu ý: chỉ liên hệ qua các kênh hỗ trợ có hiển thị trên web để tránh bị lừa đảo!</p>
-            </div>
-            <div class="flex items-center justify-between border-t border-purple-100 pt-4">
-                <div class="text-pink-600 font-black text-xl md:text-2xl">-10% TIỀN PHÒNG</div>
-                <a href="#booking" class="bg-gradient-to-r from-pink-500 to-purple-600 text-white px-5 py-2 rounded-xl font-bold text-xs hover:opacity-90 transition shadow-md" data-i18n="btn_claim">NHẬN NGAY</a>
-            </div>
+    <section id="offers" class="py-12 md:py-20 max-w-7xl mx-auto px-4 relative z-10">
+        <div class="mb-10 text-center">
+            <h2 class="text-3xl md:text-6xl font-extrabold text-indigo-950 mb-4 tracking-tight" data-i18n="offers_title">Ưu Đãi Đa Dạng</h2>
+            <p class="text-purple-600 font-bold text-sm uppercase tracking-wide" data-i18n="offers_sub">Lựa chọn ưu đãi phù hợp để được giá tốt!</p>
         </div>
 
-<div class="glass-box rounded-[30px] p-6 md:p-8 border-l-4 border-indigo-400 flex flex-col justify-between opacity-80 border-dashed border-2">
-    <div>
-        <div class="inline-block bg-indigo-100 text-indigo-600 font-black text-xs px-3 py-1 rounded-full mb-4" data-i18n="badge_coming">SẮP DIỄN RA</div>
-        <h3 class="text-2xl font-bold text-indigo-950 mb-3" data-i18n="promo2_title">Hè Rực Rỡ - Reset Sau Giờ Thi</h3>
-        <p class="text-slate-500 text-sm leading-relaxed mb-6" data-i18n="promo2_desc">Chương trình ưu đãi cực nhiệt dành riêng cho "khối nghỉ hè" dưới 15 tuổi và gia đình xả stress sau mùa học tập căng thẳng, giảm sâu tiền phòng lên đến 15%!</p>
-    </div>
-    <div class="flex items-center justify-between border-t border-indigo-100 pt-4">
-        <div class="text-indigo-500 font-bold text-sm italic" data-i18n="promo2_status">Đang chuẩn bị...</div>
-        <button disabled class="bg-slate-300 text-white px-5 py-2 rounded-xl font-bold text-xs cursor-not-allowed" data-i18n="btn_waiting">CHỜ KHỞI CHẠY</button>
-    </div>
-</div>
-        
-        <div class="glass-box rounded-[30px] p-6 md:p-8 border-l-4 border-indigo-400 flex flex-col justify-between opacity-80 border-dashed border-3">
-            <div>
-                <div class="inline-block bg-indigo-100 text-indigo-600 font-black text-xs px-3 py-1 rounded-full mb-4" data-i18n="badge_coming">SẮP DIỄN RA</div>
-                <h3 class="text-2xl font-bold text-indigo-950 mb-3" data-i18n="promo3_title">Combo Gia Đình - Không Lo Về Giá</h3>
-                <p class="text-slate-500 text-sm leading-relaxed mb-6" data-i18n="promo3_desc">Chương trình giảm sâu (lên đến 20%) dành cho các hộ gia đình thuê từ 3 phòng trở lên hoặc lưu trú dài ngày tại Vũng Tàu. Liên hệ để được tư vấn!</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 justify-center items-stretch">
+            <div class="glass-box rounded-[30px] p-6 md:p-8 border-l-4 border-pink-500 flex flex-col justify-between hover:shadow-xl transition-all duration-300">
+                <div>
+                    <div class="inline-block bg-pink-100 text-pink-600 font-black text-xs px-3 py-1 rounded-full mb-4" data-i18n="badge_direct">ĐANG DIỄN RA</div>
+                    <h3 class="text-2xl font-bold text-indigo-950 mb-3" data-i18n="promo1_title">Ưu Đãi Dịp Cuối Năm</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6" data-i18n="promo1_desc">Giảm trực tiếp tiền phòng nhân dịp cuối năm, áp dụng đến khi còn hiển thị. Lưu ý: chỉ liên hệ qua các kênh hỗ trợ có hiển thị trên web để tránh bị lừa đảo!</p>
+                </div>
+                <div class="flex items-center justify-between border-t border-purple-100 pt-4">
+                <div class="text-pink-600 font-black text-xl md:text-2xl" data-i18n="promo1_status">GIẢM TỪ 50-100k TIỀN PHÒNG</div>
+                    <a href="#booking" class="bg-gradient-to-r from-pink-500 to-purple-600 text-white px-5 py-2 rounded-xl font-bold text-xs hover:opacity-90 transition shadow-md" data-i18n="btn_claim">NHẬN NGAY</a>
+                </div>
             </div>
-            <div class="flex items-center justify-between border-t border-indigo-100 pt-4">
-                <div class="text-indigo-500 font-bold text-sm italic" data-i18n="promo2_status">Đang chuẩn bị...</div>
-                <button disabled class="bg-slate-300 text-white px-5 py-2 rounded-xl font-bold text-xs cursor-not-allowed" data-i18n="btn_waiting">CHỜ KHỞI CHẠY</button>
+            
+            <div class="glass-box rounded-[30px] p-6 md:p-8 border-l-4 border-indigo-400 flex flex-col justify-between opacity-80 border-dashed border-3">
+                <div>
+                    <div class="inline-block bg-indigo-100 text-indigo-600 font-black text-xs px-3 py-1 rounded-full mb-4" data-i18n="badge_coming">SẮP DIỄN RA</div>
+                    <h3 class="text-2xl font-bold text-indigo-950 mb-3" data-i18n="promo3_title">Combo Gia Đình - Không Lo Về Giá</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-6" data-i18n="promo3_desc">Chương trình giảm sâu (lên đến 14%) dành cho các hộ gia đình thuê từ 3 phòng trở lên hoặc lưu trú dài ngày tại Vũng Tàu. Liên hệ để được tư vấn!</p>
+                </div>
+                <div class="flex items-center justify-between border-t border-indigo-100 pt-4">
+                    <div class="text-indigo-500 font-bold text-sm italic" data-i18n="promo2_status">Đang chuẩn bị...</div>
+                    <button disabled class="bg-slate-300 text-white px-5 py-2 rounded-xl font-bold text-xs cursor-not-allowed" data-i18n="btn_waiting">CHỜ KHỞI CHẠY</button>
+                </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
     
     <section id="reviews" class="py-20 bg-white/20 backdrop-blur-md border-y border-white/40">
         <div class="max-w-7xl mx-auto px-4">
@@ -454,21 +492,21 @@
                     <p class="text-indigo-950/80 italic font-medium mb-10" data-i18n="c1_text">"Phòng sạch sẽ, ngay trung tâm thuận tiện ăn uống. Chủ khách sạn nhiệt tình."</p>
                     <div class="flex items-center gap-4 border-t border-indigo-100 pt-6">
                         <div class="w-10 h-10 bg-gradient-to-r from-pink-400 to-purple-500 rounded-full flex items-center justify-center font-black text-white text-sm shadow-sm">AN</div>
-                        <div><p class="font-bold text-indigo-950 text-sm">Anh Nguyên</p><p class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Khách từ TP.HCM</p></div>
+                        <div><p class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider" data-i18n="c1_tag">Khách từ TP.HCM</p></div>
                     </div>
                 </div>
                 <div class="review-card glass-box p-8 rounded-3xl flex flex-col justify-between border-t-4 border-transparent">
                     <p class="text-indigo-950/80 italic font-medium mb-10" data-i18n="c2_text">"Giá cả hợp lý, vị trí thuận tiện ngay trung tâm bãi sau. Rất hài lòng."</p>
                     <div class="flex items-center gap-4 border-t border-indigo-100 pt-6">
                         <div class="w-10 h-10 bg-slate-200 rounded-full flex items-center justify-center font-black text-slate-600 text-sm">LH</div>
-                        <div><p class="font-bold text-indigo-950 text-sm">Lê Hoàng</p><p class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Du lịch đơn</p></div>
+                        <div><p class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider" data-i18n="c2_tag">Du lịch đơn</p></div>
                     </div>
                 </div>
                 <div class="review-card glass-box p-8 rounded-3xl flex flex-col justify-between border-t-4 border-pink-400/50">
                     <p class="text-indigo-950/80 italic font-medium mb-10" data-i18n="c3_text">"Không gian yên tĩnh, deco phòng rất xinh và ấm cúng"</p>
                     <div class="flex items-center gap-4 border-t border-indigo-100 pt-6">
                         <div class="w-10 h-10 bg-gradient-to-r from-pink-400 to-purple-500 rounded-full flex items-center justify-center font-black text-white text-sm shadow-sm">MT</div>
-                        <div><p class="font-bold text-indigo-950 text-sm">Hoa Lê</p><p class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Gia đình</p></div>
+                        <div><p class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider" data-i18n="c3_tag">Gia đình</p></div>
                     </div>
                 </div>
             </div>
@@ -477,63 +515,63 @@
 
     <section id="booking" class="py-20 max-w-4xl mx-auto px-4 relative z-10">
         <div class="text-center mb-10"><h2 class="text-3xl md:text-4xl font-black font-lucky text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-600 uppercase tracking-widest" data-i18n="form_title">ĐẶT PHÒNG NHANH</h2></div>
-    <form onsubmit="handleBooking(event)" class="space-y-6">
-    <div class="grid grid-cols-2 gap-4">
-    <div class="col-span-2 md:col-span-1">
-        <label class="text-[10px] font-black uppercase text-indigo-950/50 ml-2 tracking-wider" data-i18n="f_name">Tên của bạn</label>
-        <input type="text" id="name" required placeholder="Nguyễn Văn A" class="w-full bg-white border border-purple-100 rounded-2xl px-4 md:px-6 py-3.5 md:py-4 mt-1.5 outline-none focus:border-pink-500 font-bold text-indigo-950 shadow-sm text-sm md:text-base">
-    </div>
-    
-    <div class="col-span-2 md:col-span-1">
-        <label class="text-[10px] font-black uppercase text-indigo-950/50 ml-2 tracking-wider" data-i18n="f_phone">Số điện thoại</label>
-        <input type="tel" id="phone" required placeholder="090xxxxxxx" class="w-full bg-white border border-purple-100 rounded-2xl px-4 md:px-6 py-3.5 md:py-4 mt-1.5 outline-none focus:border-pink-500 font-bold text-indigo-950 shadow-sm text-sm md:text-base">
-    </div>
+        <form onsubmit="handleBooking(event)" class="space-y-6">
+            <div class="grid grid-cols-2 gap-4">
+                <div class="col-span-2 md:col-span-1">
+                    <label class="text-[10px] font-black uppercase text-indigo-950/50 ml-2 tracking-wider" data-i18n="f_name">Tên của bạn</label>
+                    <input type="text" id="name" required placeholder="Nguyễn Văn A" class="w-full bg-white border border-purple-100 rounded-2xl px-4 md:px-6 py-3.5 md:py-4 mt-1.5 outline-none focus:border-pink-500 font-bold text-indigo-950 shadow-sm text-sm md:text-base">
+                </div>
+                
+                <div class="col-span-2 md:col-span-1">
+                    <label class="text-[10px] font-black uppercase text-indigo-950/50 ml-2 tracking-wider" data-i18n="f_phone">Số điện thoại</label>
+                    <input type="tel" id="phone" required placeholder="090xxxxxxx" class="w-full bg-white border border-purple-100 rounded-2xl px-4 md:px-6 py-3.5 md:py-4 mt-1.5 outline-none focus:border-pink-500 font-bold text-indigo-950 shadow-sm text-sm md:text-base">
+                </div>
 
-    <div class="col-span-2 md:col-span-1">
-        <label class="text-[10px] font-black uppercase text-indigo-950/50 ml-2 tracking-wider" data-i18n="f_room">Hạng phòng</label>
-        <select id="room" class="w-full bg-white border border-purple-100 rounded-2xl px-4 md:px-6 py-3.5 md:py-4 mt-1.5 outline-none focus:border-pink-500 font-bold text-indigo-950 shadow-sm text-sm md:text-base">
-            <option class="bg-white text-indigo-950" value="Phòng Đôi Tiêu Chuẩn" data-i18n="opt_r1">Phòng Đôi (2 người)</option>
-            <option class="bg-white text-indigo-950" value="Phòng Bốn Tiêu Chuẩn" data-i18n="opt_r2">Phòng Bốn (4 người)</option>
-            <option class="bg-white text-indigo-950" value="Phòng Gia Đình Deluxe" data-i18n="opt_r3">Phòng Gia Đình (4 người)</option>
-            <option class="bg-white text-indigo-950" value="Phòng Đại Gia Đình" data-i18n="opt_r4">Phòng Đại Gia Đình (6 người)</option>
-        </select>
-    </div>
+                <div class="col-span-2 md:col-span-1">
+                    <label class="text-[10px] font-black uppercase text-indigo-950/50 ml-2 tracking-wider" data-i18n="f_room">Hạng phòng</label>
+                    <select id="room" class="w-full bg-white border border-purple-100 rounded-2xl px-4 md:px-6 py-3.5 md:py-4 mt-1.5 outline-none focus:border-pink-500 font-bold text-indigo-950 shadow-sm text-sm md:text-base">
+                        <option class="bg-white text-indigo-950" value="Phòng Đôi Tiết Kiệm" data-i18n="opt_r1">Phòng Đôi Tiết Kiệm (2 người)</option>
+                        <option class="bg-white text-indigo-950" value="Phòng Đôi Tiêu Chuẩn" data-i18n="opt_r2">Phòng Đôi Tiêu Chuẩn (2 người)</option>
+                        <option class="bg-white text-indigo-950" value="Phòng Gia Đình Tiêu Chuẩn" data-i18n="opt_r3">Phòng Gia Đình (4 người)</option>
+                        <option class="bg-white text-indigo-950" value="Phòng Đại Gia Đình" data-i18n="opt_r4">Phòng Đại Gia Đình (6 người)</option>
+                    </select>
+                </div>
 
-    <div class="col-span-2 md:col-span-1">
-        <label class="text-[10px] font-black uppercase text-indigo-950/50 ml-2 tracking-wider" data-i18n="f_pets">Mang theo vật nuôi?</label>
-        <select id="pets" onchange="checkPets()" class="w-full bg-white border border-purple-100 rounded-2xl px-4 md:px-6 py-3.5 md:py-4 mt-1.5 outline-none font-bold text-indigo-950 shadow-sm text-sm md:text-base">
-            <option class="bg-white text-indigo-950" value="no" data-i18n="opt_pet_no">Không mang theo</option>
-            <option class="bg-white text-indigo-950" value="yes" data-i18n="opt_pet_yes">Có mang theo</option>
-        </select>
-    </div>
+                <div class="col-span-2 md:col-span-1">
+                    <label class="text-[10px] font-black uppercase text-indigo-950/50 ml-2 tracking-wider" data-i18n="f_pets">Mang theo vật nuôi?</label>
+                    <select id="pets" onchange="checkPets()" class="w-full bg-white border border-purple-100 rounded-2xl px-4 md:px-6 py-3.5 md:py-4 mt-1.5 outline-none font-bold text-indigo-950 shadow-sm text-sm md:text-base">
+                        <option class="bg-white text-indigo-950" value="no" data-i18n="opt_pet_no">Không mang theo</option>
+                        <option class="bg-white text-indigo-950" value="yes" data-i18n="opt_pet_yes">Có mang theo</option>
+                    </select>
+                </div>
 
-    <div class="col-span-1">
-        <label class="text-[10px] font-black uppercase text-indigo-950/50 ml-2 tracking-wider" data-i18n="f_checkin">Ngày nhận phòng</label>
-        <input type="text" id="checkin" required class="datepicker w-full bg-white border border-purple-100 rounded-2xl px-4 md:px-6 py-3.5 md:py-4 mt-1.5 outline-none focus:border-pink-500 font-bold text-indigo-950 shadow-sm text-sm md:text-base">
-    </div>
-    
-    <div class="col-span-1">
-        <label class="text-[10px] font-black uppercase text-indigo-950/50 ml-2 tracking-wider" data-i18n="f_checkout">Ngày trả phòng</label>
-        <input type="text" id="checkout" required class="datepicker w-full bg-white border border-purple-100 rounded-2xl px-4 md:px-6 py-3.5 md:py-4 mt-1.5 outline-none focus:border-pink-500 font-bold text-indigo-950 shadow-sm text-sm md:text-base">
-    </div>
+                <div class="col-span-1">
+                    <label class="text-[10px] font-black uppercase text-indigo-950/50 ml-2 tracking-wider" data-i18n="f_checkin">Ngày nhận phòng</label>
+                    <input type="text" id="checkin" required class="datepicker w-full bg-white border border-purple-100 rounded-2xl px-4 md:px-6 py-3.5 md:py-4 mt-1.5 outline-none focus:border-pink-500 font-bold text-indigo-950 shadow-sm text-sm md:text-base">
+                </div>
+                
+                <div class="col-span-1">
+                    <label class="text-[10px] font-black uppercase text-indigo-950/50 ml-2 tracking-wider" data-i18n="f_checkout">Ngày trả phòng</label>
+                    <input type="text" id="checkout" required class="datepicker w-full bg-white border border-purple-100 rounded-2xl px-4 md:px-6 py-3.5 md:py-4 mt-1.5 outline-none focus:border-pink-500 font-bold text-indigo-950 shadow-sm text-sm md:text-base">
+                </div>
 
-    <div id="pet-warning" class="col-span-2 hidden bg-amber-50 border border-amber-200 p-4 rounded-xl shadow-sm text-amber-700 font-bold text-xs md:text-sm leading-relaxed animate-fade-in">
-        <p data-i18n="pet_warning_text">⚠️Lưu ý: Khách sạn có thu thêm phụ phí vệ sinh/khử khuẩn khi mang theo vật nuôi. Vui lòng thông báo rõ với nhân viên khi xác nhận đặt phòng.</p>
-    </div>
-</div>
+                <div id="pet-warning" class="col-span-2 hidden bg-amber-50 border border-amber-200 p-4 rounded-xl shadow-sm text-amber-700 font-bold text-xs md:text-sm leading-relaxed animate-fade-in">
+                    <p data-i18n="pet_warning_text">⚠️Lưu ý: Khách sạn có thu thêm phụ phí vệ sinh/khử khuẩn khi mang theo vật nuôi. Vui lòng thông báo rõ với nhân viên khi xác nhận đặt phòng.</p>
+                </div>
+            </div>
 
             <button type="submit" class="w-full bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 text-white py-4 md:py-5 rounded-2xl font-black text-sm md:text-lg hover:opacity-95 hover:scale-[1.01] active:scale-95 transition shadow-xl shadow-purple-500/20 uppercase tracking-widest mt-6 md:mt-8" data-i18n="f_submit">
                 XÁC NHẬN & MỞ CHAT ZALO*
             </button>
 
             <p class="text-[10px] md:text-[11px] text-indigo-950/60 mt-4 text-center italic leading-relaxed" data-i18n="f_note">
-                (*) Sau khi nhấn, thông tin đã được tự động sao chép.<br>Bạn chỉ cần "Dán" (Paste) vào ô chat Zalo khách sạn.
+                (*) Sau khi nhấn, thông tin đã được tự động sao chép.<br>Bạn chỉ cần 'Dán' (Paste) vào ô chat Zalo khách sạn.
             </p>
         </form>
     </section>
 
     <section class="max-w-7xl mx-auto px-4 pb-20">
-<div class="map-container relative w-full rounded-2xl overflow-hidden shadow-xl border border-white/60" style="height: 450px;">
+        <div class="map-container relative w-full rounded-2xl overflow-hidden shadow-xl border border-white/60" style="height: 450px;">
             <iframe 
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3925.032425609538!2d107.08799417569992!3d10.339290167103325!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31756f780404e72d%3A0xab81444bd6fe6f32!2zS2jDoWNoIFPhuqFuIEjhuqEgTGluaCBCw6NpIFNhdSAtIEhhIExpbmggSG90ZWw!5e0!3m2!1sen!2s!4v1780728380891!5m2!1sen!2s" 
                 width="100%" 
@@ -547,24 +585,23 @@
         </div>
     </section>
 
-<footer class="bg-white/40 backdrop-blur-xl py-12 px-4 text-center border-t border-white/60 text-indigo-950">
-    
-<div class="flex items-center space-x-3 mb-6 justify-center w-full">
-                        <img src="https://i.ibb.co/99W7MMhr/Logo-tach-nen-2.png" alt="Hạ Linh Hotel Logo" class="h-14 w-auto object-contain">
-                        <h3 class="text-xl md:text-2xl font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400 font-lucky uppercase m-0">HẠ LINH HOTEL</h3>
-</div>
-    
-        <p class="text-indigo-950/70 text-sm font-medium mb-1">17/10 Hồ Quý Ly, Vũng Tàu, Hồ Chí Minh</p>
+    <footer class="bg-white/40 backdrop-blur-xl py-12 px-4 text-center border-t border-white/60 text-indigo-950">
+        <div class="flex items-center space-x-3 mb-6 justify-center w-full">
+            <img src="./images/Logo.webp" alt="Hạ Linh Hotel Logo" class="h-14 w-auto object-contain">
+            <h3 class="text-xl md:text-2xl font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400 font-lucky uppercase m-0">HẠ LINH HOTEL</h3>
+        </div>
+        
+        <p class="text-indigo-950/70 text-sm font-medium mb-1">17/10 Hồ Quý Ly, Phường Vũng Tàu, Thành phố Hồ Chí Minh</p>
         <p class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-indigo-600 font-black text-2xl mb-6">0365 203 109</p>
         
         <div class="mb-8">
             <p class="text-xs uppercase tracking-wider font-bold text-indigo-950/50 mb-3">Đặt phòng trực tuyến qua</p>
             <div class="flex justify-center items-center gap-4">
-                <a href="CHÈN_LINK_BOOKING_VÀO_ĐÂY" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-[#003580] text-white px-5 py-2 rounded-xl shadow-md hover:bg-[#00224f] hover:shadow-lg transition-all transform hover:-translate-y-0.5 duration-200">
+                <a href="https://www.booking.com/hotel/vn/khach-san-ha-linh-bai-sau-ha-linh.vi.html?label=gen173bo-10CAso9AFCIWtoYWNoLXNhbi1oYS1saW5oLWJhaS1zYXUtaGEtbGluaEgzWANo9AGIAQGYATO4ARfIAQzYAQPoAQH4AQGIAgGYAgaoAgG4AqqGw9IGwAIB0gIkMmRhYjRiODMtNjdmYi00NjRhLWI2NTItZTNiODhmMGZkMWYz2AIB4AIB&sid=461196f01c18306724c8cbe6262b6707&dist=0&keep_landing=1&sb_price_type=total&type=total&" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-[#003580] text-white px-5 py-2 rounded-xl shadow-md hover:bg-[#00224f] hover:shadow-lg transition-all transform hover:-translate-y-0.5 duration-200">
                     <span class="font-sans font-extrabold text-sm tracking-tight">Booking</span>
                 </a>
                 
-                <a href="CHÈN_LINK_AGODA_VÀO_ĐÂY" target="_blank" rel="noopener noreferrer" class="flex items-center bg-white border border-gray-200/80 px-5 py-2 rounded-xl shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 duration-200">
+                <a href="https://www.agoda.com/vi-vn/NewSite/vi-vn/hotel/index/90840409?adults=2&rooms=1&checkIn=2026-08-13&los=2" target="_blank" rel="noopener noreferrer" class="flex items-center bg-white border border-gray-200/80 px-5 py-2 rounded-xl shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 duration-200">
                     <span class="font-sans font-black text-sm tracking-tight flex gap-[1px]">
                         <span class="text-[#00875a]">a</span><span class="text-[#e01a22]">g</span><span class="text-[#ff9900]">o</span><span class="text-[#0055a5]">d</span><span class="text-[#7f187d]">a</span>
                     </span>
@@ -572,11 +609,11 @@
             </div>
         </div>
 
-<p class="text-xs text-slate-400 font-medium tracking-wide leading-relaxed">
-    <span data-i18n="footer_copyright">© 2026 Hạ Linh Hotel Vũng Tàu</span>
-    <br> 
-    <span data-i18n="footer_design" class="mt-1 inline-block">Thiết kế & Phát triển bởi Ander🍁</span>
-</p>
+        <p class="text-xs text-slate-400 font-medium tracking-wide leading-relaxed">
+            <span data-i18n="footer_copyright">© 2026 Hạ Linh Hotel Vũng Tàu</span>
+            <br> 
+            <span data-i18n="footer_design" class="mt-1 inline-block">Thiết kế & Phát triển bởi Ander🍁</span>
+        </p>
     </footer>
 
     <script>
@@ -610,245 +647,254 @@
             }
         });
 
-// CẬP NHẬT BIẾN ĐA NGÔN NGỮ ĐẦY ĐỦ VÀ CHUẨN HÓA HÀM DỊCH
-const i18n = {
-    vi: {
-        nav_rooms: "Xem Phòng",
-        nav_offers: "Khuyến mãi",
-        nav_reviews: "Đánh giá",
-        nav_contact: "Đặt phòng",
-        btn_book: "Đặt ngay",
-        hero_sub: '"Nghỉ ngơi 22 l ái - Trọn vẹn niềm vui"',
-        header_sub: "Khách sạn giá tốt tại Bãi sau Vũng Tàu",
-        rooms_title: "Hạng Phòng",
-        price_alert: "⚠️ Giá ngày thường, thay đổi vào Cuối tuần & Lễ/Tết",
-        guests: "Người lớn",
-        weekday: "Ngày thường",
-        btn_choose: "CHỌN PHÒNG",
-        btn_book_now: "ĐẶT PHÒNG NGAY",
-        popular: "PHỔ BIẾN NHẤT",
-        review_title: "Khách Hàng Đánh Giá",
-        review_sub: "Trải nghiệm thực tế tại Hạ Linh Hotel",
-        form_title: "ĐẶT PHÒNG NHANH",
-        f_name: "Tên của bạn",
-        f_phone: "Số điện thoại",
-        f_room: "Hạng phòng",
-        f_pets: "Mang theo vật nuôi?",
-        f_checkin: "Ngày nhận",
-        f_checkout: "Ngày trả",
-        f_submit: "XÁC NHẬN & MỞ CHAT ZALO",
-        p_unit: "Người",
-        r1_name: "Phòng Đôi Tiêu Chuẩn",
-        r1_type: "Phòng 1 Giường Đôi",
-        r2_name: "Phòng Bốn Tiêu Chuẩn",
-        r2_type: "Phòng 2 Giường Đôi",
-        r3_name: "Phòng Gia Đình Deluxe",
-        r3_type: "Phòng Lớn Cho Gia Đình - 2 Giường Đôi",
-        r4_name: "Phòng Đại Gia Đình",
-        r4_type: "Phòng Tập Thể - 3 Giường Đôi",
-        badge_direct: "ĐANG DIỄN RA",
-        badge_coming: "CHỜ KHỞI CHẠY",
-        promo1_title: "Ưu Đãi Đặt Phòng Trực Tiếp",
-        promo1_desc: "Giảm ngay 10% tiền phòng khi đặt qua Zalo/Facebook/Hotline. Lưu ý: chỉ liên hệ qua các kênh hỗ trợ có hiển thị trên web để tránh bị lừa đảo!",
-        promo2_title: "Hè Rực Rỡ - Reset Sau Giờ Thi",
-        promo2_desc: "Chương trình ưu đãi cực nhiệt dành riêng cho khối nghỉ hè dưới 15 tuổi và gia đình xả stress sau mùa học tập căng thẳng, giảm sâu tiền phòng lên đến 15%!",
-        promo3_title: "Combo Gia Đình - Không Lo Về Giá",
-        promo3_desc: "Chương trình giảm sâu (lên đến 20%) dành cho các hộ gia đình thuê từ 3 phòng trở lên hoặc lưu trú dài ngày tại Vũng Tàu. Liên hệ để được tư vấn!",
-        btn_claim: "NHẬN NGAY",
-        btn_waiting: "CHỜ KHỞI CHẠY",
-        promo1_status: "-10% TIỀN PHÒNG",
-        promo2_status: "Đang chuẩn bị...",
-        promo3_status: "Đang chuẩn bị...",
-        opt_r1: "Phòng Đôi (2 người)",
-        opt_r2: "Phòng Bốn (4 người)",
-        opt_r3: "Phòng Gia Đình (4 người)",
-        opt_r4: "Phòng Đại Gia Đình (6 người)",
-        opt_pet_no: "Không mang theo",
-        opt_pet_yes: "Có mang theo",
-        pet_warning_text: "⚠️Lưu ý: Khách sạn có thu thêm phụ phí vệ sinh/khử khuẩn khi mang theo vật nuôi. Vui lòng thông báo rõ với nhân viên khi xác nhận đặt phòng.",
-        footer_copyright: "© 2026 Hạ Linh Hotel Vũng Tàu",
-        footer_design: "Thiết kế & Phát triển bởi Ander🍁"
-    },
-    en: {
-        nav_rooms: "Rooms",
-        nav_offers: "Promotions",
-        nav_reviews: "Reviews",
-        nav_contact: "Booking",
-        btn_book: "Book Now",
-        hero_sub: '"Cozy Rest - Complete Joy"',
-        header_sub: "Good budget hotel at Vung Tau Back Beach",
-        rooms_title: "Room Types",
-        price_alert: "⚠️ Weekday rates; prices vary on Weekends, Holidays & Festivals",
-        guests: "Adults",
-        weekday: "Weekdays",
-        btn_choose: "CHOOSE ROOM",
-        btn_book_now: "BOOK NOW",
-        popular: "MOST POPULAR",
-        review_title: "Customer Reviews",
-        review_sub: "Real experiences at Ha Linh Hotel",
-        form_title: "QUICK BOOKING",
-        f_name: "Your name",
-        f_phone: "Phone number",
-        f_room: "Room type",
-        f_pets: "Bring pets?",
-        f_checkin: "Check-in date",
-        f_checkout: "Check-out date",
-        f_submit: "CONFIRM & OPEN ZALO CHAT",
-        p_unit: "Guests",
-        r1_name: "Standard Double Room",
-        r1_type: "Standard Double - 1 Double Bed",
-        r2_name: "Standard Quad Room",
-        r2_type: "Standard Quad - 2 Double Beds",
-        r3_name: "Family Deluxe Room",
-        r3_type: "Family Room - 2 Large Beds",
-        r4_name: "Grand Family Room",
-        r4_type: "Group Room - 3 Double Beds",
-        badge_direct: "ONGOING",
-        badge_coming: "LAUNCHING SOON",
-        promo1_title: "Direct Booking Promotion",
-        promo1_desc: "Get an instant 10% off your room rate when booking via Zalo/Facebook/Hotline. Note: only contact via the support channels displayed on our website to avoid scams!",
-        promo2_title: "Bright Summer - Reset After Exams",
-        promo2_desc: "A sizzling promotion dedicated to summer break students under 15 and families to destress after a hectic school year. Deep room discounts up to 15%!",
-        promo3_title: "Family Combo - No Price Worries",
-        promo3_desc: "Deep discount program (up to 20%) for families renting 3 or more rooms or staying long-term in Vung Tau. Contact us for advice!",
-        btn_claim: "CLAIM NOW",
-        btn_waiting: "LAUNCHING SOON",
-        promo1_status: "-10% ROOM RATE",
-        promo2_status: "Preparing...",
-        promo3_status: "Preparing...",
-        opt_r1: "Double Room (Standard 2 guests)",
-        opt_r2: "Quad Room (Standard 4 guests)",
-        opt_r3: "Family Room (Standard 4 guests)",
-        opt_r4: "Grand Family Room (Standard 6 guests)",
-        opt_pet_no: "No",
-        opt_pet_yes: "Yes",
-        pet_warning_text: "⚠️Note: The hotel charges an additional cleaning fee for pets. Please clearly inform staff upon confirmation.",
-        footer_copyright: "© 2026 Ha Linh Hotel Vung Tau",
-        footer_design: "Designed & Developed by Ander🍁"
-    }
-};
-function checkPets() {
-    const petSelect = document.getElementById('pets');
-    const warningDiv = document.getElementById('pet-warning');
-    
-    if (petSelect && warningDiv) {
-        if (petSelect.value === "yes") {
-            warningDiv.classList.remove('hidden'); // Hiện bảng cảnh báo
-        } else {
-            warningDiv.classList.add('hidden'); // Ẩn bảng cảnh báo
-        }
-    }
-}
+        // CẬP NHẬT BIẾN ĐA NGÔN NGỮ ĐẦY ĐỦ VÀ CHUẨN HÓA HÀM DỊCH
+        const i18n = {
+            vi: {
+                nav_rooms: "Xem Phòng",
+                nav_offers: "Khuyến mãi",
+                nav_reviews: "Đánh giá",
+                nav_contact: "Đặt phòng",
+                btn_book: "Đặt ngay",
+                hero_sub: '"Nghỉ ngơi êm ái - Trọn vẹn niềm vui"',
+                header_sub: "Khách sạn giá tốt tại Bãi sau Vũng Tàu",
+                rooms_title: "Hạng Phòng",
+                direct_booking_alert: '🎁 Giá giảm dịp cuối năm <span class="normal-case lowercase italic font-medium block mt-1 opacity-90 text-[10px] md:text-xs leading-none">(giá bên dưới là giá đã giảm)</span>',
+                price_alert: "⚠️ Giá áp dụng ngày thường, thay đổi vào Cuối tuần & Lễ/Tết",
+                r1_old_price: "250k",
+                r2_old_price: "280k",
+                r3_old_price: "440k",
+                r4_old_price: "660k",
+                guests: "Người lớn",
+                weekday: "Ngày thường",
+                btn_choose: "CHỌN PHÒNG",
+                btn_book_now: "ĐẶT PHÒNG NGAY",
+                popular: "PHỔ BIẾN NHẤT",
+                review_title: "Khách Hàng Đánh Giá",
+                review_sub: "Trải nghiệm thực tế tại Hạ Linh Hotel",
+                form_title: "ĐẶT PHÒNG NHANH",
+                f_name: "Tên của bạn",
+                f_note: "(*) Sau khi nhấn, thông tin đã được tự động sao chép.<br>Bạn chỉ cần 'Dán' (Paste) vào ô chat Zalo khách sạn.",
+                f_phone: "Số điện thoại",
+                f_room: "Hạng phòng",
+                f_pets: "Mang theo vật nuôi?",
+                f_checkin: "Ngày nhận",
+                f_checkout: "Ngày trả",
+                f_submit: "XÁC NHẬN & MỞ CHAT ZALO",
+                p_unit: "Người",
+                r1_name: "Phòng Đôi Tiết Kiệm",
+                r1_type: "Phòng 1 Giường Đôi",
+                r2_name: "Phòng Đôi Tiêu Chuẩn",
+                r2_type: "Phòng 1 Giường Đôi",
+                r3_name: "Phòng Gia Đình Tiêu Chuẩn",
+                r3_type: "Phòng Gia Đình - 2 Giường Đôi",
+                r4_name: "Phòng Đại Gia Đình",
+                r4_type: "Phòng Tập Thể - 3 Giường Đôi",
+                badge_direct: "ĐANG DIỄN RA",
+                badge_coming: "CHỜ KHỞI CHẠY",
+                promo1_title: "Ưu Đãi Đặt Phòng Trực Tiếp",
+                promo1_desc: "Giảm ngay 10% tiền phòng nhân dịp cuối năm, áp dụng đến khi còn hiển thị. Lưu ý: chỉ liên hệ qua các kênh hỗ trợ có hiển thị trên web để tránh bị lừa đảo!",
+                promo3_title: "Combo Gia Đình - Không Lo Về Giá",
+                promo3_desc: "Chương trình giảm sâu (lên đến 14%) dành cho các hộ gia đình thuê từ 3 phòng trở lên hoặc lưu trú dài ngày tại Vũng Tàu. Liên hệ để được tư vấn!",
+                btn_claim: "NHẬN NGAY",
+                btn_waiting: "CHỜ KHỞI CHẠY",
+                c1_text: "Phòng sạch sẽ, ngay trung tâm thuận tiện ăn uống. Chủ khách sạn nhiệt tình.",
+                c2_text: "Giá cả hợp lý, vị trí thuận tiện ngay trung tâm bãi sau. Rất hài lòng.",
+                c3_text: "Không gian yên tĩnh, deco phòng rất xinh và ấm cúng",
+                c1_tag: "Khách từ TP.HCM",
+                c2_tag: "Du lịch đơn",
+                c3_tag: "Gia đình",
+                promo1_status: "-10% TIỀN PHÒNG",
+                promo2_status: "Đang chuẩn bị...",
+                promo3_status: "Đang chuẩn bị...",
+                offers_title: "Ưu Đãi Đa Dạng",
+                offers_sub: "Lựa chọn ưu đãi phù hợp để được giá tốt!",
+                opt_r1: "Phòng Đôi Tiết Kiệm (2 người)",
+                opt_r2: "Phòng Đôi Tiêu Chuẩn (2 người)",
+                opt_r3: "Phòng Gia Đình (4 người)",
+                opt_r4: "Phòng Đại Gia Đình (6 người)",
+                opt_pet_no: "Không mang theo",
+                opt_pet_yes: "Có mang theo",
+                pet_warning_text: "⚠️Lưu ý: Khách sạn có thu thêm phụ phí vệ sinh/khử khuẩn khi mang theo vật nuôi. Vui lòng thông báo rõ với nhân viên khi xác nhận đặt phòng.",
+                footer_copyright: "© 2026 Hạ Linh Hotel Vũng Tàu",
+                footer_design: "Thiết kế & Phát triển bởi Ander🍁"
+            },
+            en: {
+                nav_rooms: "Rooms",
+                nav_offers: "Promotions",
+                nav_reviews: "Reviews",
+                nav_contact: "Booking",
+                btn_book: "Book Now",
+                hero_sub: '"Cozy Rest - Complete Joy"',
+                header_sub: "Good budget hotel at Vung Tau Back Beach",
+                rooms_title: "Room Types",
+                direct_booking_alert: '🎁 Year-end price drops <span class="normal-case lowercase italic font-medium block mt-1 opacity-90 text-[10px] md:text-xs leading-none">(prices below are discounted prices)</span>',
+                price_alert: "⚠️ Weekday rates; prices vary on Weekends, Holidays & Festivals",
+                r1_old_price: "250k",
+                r2_old_price: "280k",
+                r3_old_price: "440k",
+                r4_old_price: "660k",
+                guests: "Adults",
+                weekday: "Weekdays",
+                btn_choose: "CHOOSE ROOM",
+                btn_book_now: "BOOK NOW",
+                popular: "MOST POPULAR",
+                review_title: "Customer Reviews",
+                review_sub: "Real experiences at Ha Linh Hotel",
+                form_title: "QUICK BOOKING",
+                f_name: "Your name",
+                f_note: "(*) After clicking, the information has been automatically copied.<br>You just need to 'Paste' it into the hotel's Zalo chat box.",
+                f_phone: "Phone number",
+                f_room: "Room type",
+                f_pets: "Bring pets?",
+                f_checkin: "Check-in date",
+                f_checkout: "Check-out date",
+                f_submit: "CONFIRM & OPEN ZALO CHAT",
+                p_unit: "Guests",
+                r1_name: "Economy Double Room",
+                r1_type: "Standard Double - 1 Double Bed",
+                r2_name: "Standard Double Room",
+                r2_type: "Standard Double - 1 Double Bed",
+                r3_name: "Standard Family Room",
+                r3_type: "Family Room - 2 Beds",
+                r4_name: "Grand Family Room",
+                r4_type: "Group Room - 3 Double Beds",
+                badge_direct: "ONGOING",
+                badge_coming: "LAUNCHING SOON",
+                promo1_title: "Direct Booking Promotion",
+                promo1_desc: "Get an instant 10% discount on your room rate this year-end—offer valid as long as it remains displayed. Please note: only communicate through the support channels listed on our website to avoid scams!",
+                promo3_title: "Family Combo - No Price Worries",
+                promo3_desc: "Deep discount program (up to 14%) for families renting 3 or more rooms or staying long-term in Vung Tau. Contact us for advice!",
+                btn_claim: "CLAIM NOW",
+                btn_waiting: "LAUNCHING SOON",
+                c1_text: "The room was clean, and it was conveniently located in the city center with easy access to restaurants. The hotel owner was very helpful.",
+                c2_text: "Reasonable prices, convenient location right in the heart of the back beach. Very satisfied.",
+                c3_text: "The space is quiet, and the room's decor is very pretty and cozy.",
+                c1_tag: "Guest from HCMC",
+                c2_tag: "Solo Traveler",
+                c3_tag: "Family",
+                promo1_status: "-10% ROOM RATE",
+                promo2_status: "Preparing...",
+                promo3_status: "Preparing...",
+                offers_title: "Diverse Offers",
+                offers_sub: "Choose the right offer to get the best price!",
+                opt_r1: "Economy Double Room (Standard 2 guests)",
+                opt_r2: "Double Room (Standard 2 guests)",
+                opt_r3: "Family Room (Standard 4 guests)",
+                opt_r4: "Grand Family Room (Standard 6 guests)",
+                opt_pet_no: "No",
+                opt_pet_yes: "Yes",
+                pet_warning_text: "⚠️Note: The hotel charges an additional cleaning fee for pets. Please clearly inform staff upon confirmation.",
+                footer_copyright: "© 2026 Ha Linh Hotel Vung Tau",
+                footer_design: "Designed & Developed by Ander🍁"
+            }
+        };
 
-let currentLang = 'vi';
-function toggleLang() {
-    currentLang = currentLang === 'vi' ? 'en' : 'vi';
-    document.getElementById('lang-text').innerText = currentLang.toUpperCase();
-    document.getElementById('flag-icon').src = currentLang === 'vi' ? 'https://flagcdn.com/w20/vn.png' : 'https://flagcdn.com/w20/us.png';
-    
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        
-        // Kiểm tra điều kiện chống đơ code
-        if (i18n[currentLang] && i18n[currentLang][key]) {
-            if (el.tagName === 'INPUT' && el.hasAttribute('placeholder')) {
-                el.setAttribute('placeholder', i18n[currentLang][key]);
-            } 
-            // NẾU LÀ THẺ OPTION: Chỉ dịch phần hiển thị (text), TUYỆT ĐỐI không ghi đè innerHTML làm mất value gốc
-            else if (el.tagName === 'OPTION') {
-                el.text = i18n[currentLang][key];
-            } 
-            else {
-                el.innerHTML = i18n[currentLang][key];
+        function checkPets() {
+            const petSelect = document.getElementById('pets');
+            const warningDiv = document.getElementById('pet-warning');
+            if (petSelect && warningDiv) {
+                if (petSelect.value === "yes") {
+                    warningDiv.classList.remove('hidden');
+                } else {
+                    warningDiv.classList.add('hidden');
+                }
             }
         }
-    });
-}
 
-// Giữ nguyên các hàm bổ trợ thực chiến khác của bro bên dưới
-function changeImg(roomId, src, el) { document.getElementById(`img-${roomId}`).src = src; el.parentElement.querySelectorAll('.thumb-img').forEach(img => img.classList.remove('active')); el.classList.add('active'); }
-function slideRev(dir) { const c = document.getElementById('review-container'); c.scrollBy({ left: dir * c.clientWidth, behavior: 'smooth' }); }
-function selectRoom(name) { 
-    const roomSelect = document.getElementById('room');
-    if (roomSelect) {
-        roomSelect.value = name; 
-    }
-    document.getElementById('booking').scrollIntoView({behavior: 'smooth'}); 
-}
-        
-// CẤU HÌNH LỊCH THỰC CHIẾN: NHẬN PHÒNG (A) -> TRẢ PHÒNG (A + 1 trở đi)
-// 1. Khởi tạo lịch Trả Phòng trước để tạo biến tham chiếu
-const checkoutPicker = flatpickr("#checkout", {
-    locale: "vn",
-    minDate: "today",
-    dateFormat: "d/m/Y",
-    disableMobile: true
-});
-
-// 2. Khởi tạo lịch Nhận Phòng và bắt sự kiện khóa ngày bên lịch Trả
-const checkinPicker = flatpickr("#checkin", {
-    locale: "vn",
-    minDate: "today",
-    dateFormat: "d/m/Y",
-    disableMobile: true,
-    onChange: function(selectedDates, dateStr, instance) {
-        if (selectedDates[0]) {
-            // Tính toán ngày kế tiếp (Ngày nhận phòng + 1)
-            const nextDay = new Date(selectedDates[0]);
-            nextDay.setDate(nextDay.getDate() + 1);
+        let currentLang = 'vi';
+        function toggleLang() {
+            currentLang = currentLang === 'vi' ? 'en' : 'vi';
+            document.getElementById('lang-text').innerText = currentLang.toUpperCase();
+            document.getElementById('flag-icon').src = currentLang === 'vi' ? 'https://flagcdn.com/w20/vn.png' : 'https://flagcdn.com/w20/us.png';
             
-            // Ép lịch Trả Phòng chỉ được chọn từ ngày kế tiếp (A+1) trở đi
-            checkoutPicker.set("minDate", nextDay);
-            
-            // Nếu khách lỡ chọn ngày trả trước đó nhỏ hơn hoặc bằng ngày nhận mới, tự động xóa đi bắt chọn lại
-            if (checkoutPicker.selectedDates[0] && checkoutPicker.selectedDates[0] <= selectedDates[0]) {
-                checkoutPicker.clear();
-            }
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[currentLang] && i18n[currentLang][key]) {
+                    if (el.tagName === 'INPUT' && el.hasAttribute('placeholder')) {
+                        el.setAttribute('placeholder', i18n[currentLang][key]);
+                    } 
+                    else if (el.tagName === 'OPTION') {
+                        el.text = i18n[currentLang][key];
+                    } 
+                    else {
+                        el.innerHTML = i18n[currentLang][key];
+                    }
+                }
+            });
         }
-    }
-});
-        
-// HÀM XỬ LÝ ĐẶT PHÒNG DUY NHẤT & CHUẨN HÓA TIN NHẮN ZALO
-function handleBooking(e) {
-    // 1. Chặn hành vi tải lại trang mặc định của Form
-    e.preventDefault();
-    
-    // 2. Thu thập chính xác toàn bộ dữ liệu từ các ô input/select
-    const name = document.getElementById('name').value;
-    const phone = document.getElementById('phone').value;
-    const room = document.getElementById('room').value;
-    const pets = document.getElementById('pets').value;
-    const checkin = document.getElementById('checkin').value;
-    const checkout = document.getElementById('checkout').value;
-    
-    // 3. Viết lại trạng thái vật nuôi sang chữ thực chiến để gửi đi
-    const petStatusText = (pets === 'yes') ? "Có mang theo vật nuôi (Cần báo phí phụ thu)" : "Không mang theo";
-    
-    // 4. Thiết lập nội dung tin nhắn cấu trúc sạch sẽ, gọn gàng
-    const msg = `[HẠ LINH HOTEL - ĐẶT PHÒNG NHANH]\n- Khách hàng: ${name}\n- Số điện thoại: ${phone}\n- Hạng phòng: ${room}\n- Vật nuôi: ${petStatusText}\n- Thời gian: Từ ${checkin} đến ${checkout}`;
-    
-    // 5. Kích hoạt sao chép ngầm vào bộ nhớ tạm (Giữ nguyên luồng đồng bộ chống chặn Popup)
-    try {
-        navigator.clipboard.writeText(msg);
-    } catch (err) {
-        console.log("Trình duyệt không hỗ trợ sao chép tự động ngầm");
-    }
-    
-    // 6. Mở tab chat Zalo mượt mà trên cả Mobile và PC
-    window.open(`https://zalo.me/4440001427389110674?text=${encodeURIComponent(msg)}`, '_blank');
-}
-        
-        // Back to top logic
-const btt = document.getElementById('backToTop');
-window.addEventListener('scroll', () => { 
-    if(window.scrollY > 300) { 
-        btt.style.opacity = '1'; 
-        btt.style.pointerEvents = 'auto'; // Thêm dòng này để bấm được
-    } else { 
-        btt.style.opacity = '0'; 
-        btt.style.pointerEvents = 'none'; // Thêm dòng này để ẩn hẳn
-    } 
-});
+
+        function changeImg(roomId, src, el) { 
+            document.getElementById(`img-${roomId}`).src = src; 
+            el.parentElement.querySelectorAll('.thumb-img').forEach(img => img.classList.remove('active')); 
+            el.classList.add('active'); 
+        }
+
+        function slideRev(dir) { 
+            const c = document.getElementById('review-container'); 
+            c.scrollBy({ left: dir * c.clientWidth, behavior: 'smooth' }); 
+        }
+
+        function selectRoom(name) { 
+            const roomSelect = document.getElementById('room');
+            if (roomSelect) { roomSelect.value = name; }
+            document.getElementById('booking').scrollIntoView({behavior: 'smooth'}); 
+        }
+                
+        // CẤU HÌNH LỊCH NHẬN PHÒNG & TRẢ PHÒNG
+        const checkoutPicker = flatpickr("#checkout", {
+            locale: "vn",
+            minDate: "today",
+            dateFormat: "d/m/Y",
+            disableMobile: true
+        });
+
+        const checkinPicker = flatpickr("#checkin", {
+            locale: "vn",
+            minDate: "today",
+            dateFormat: "d/m/Y",
+            disableMobile: true,
+            onChange: function(selectedDates, dateStr, instance) {
+                if (selectedDates[0]) {
+                    const nextDay = new Date(selectedDates[0]);
+                    nextDay.setDate(nextDay.getDate() + 1);
+                    checkoutPicker.set("minDate", nextDay);
+                    if (checkoutPicker.selectedDates[0] && checkoutPicker.selectedDates[0] <= selectedDates[0]) {
+                        checkoutPicker.clear();
+                    }
+                }
+            }
+        });
+                
+        function handleBooking(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const room = document.getElementById('room').value;
+            const pets = document.getElementById('pets').value;
+            const checkin = document.getElementById('checkin').value;
+            const checkout = document.getElementById('checkout').value;
+            const petStatusText = (pets === 'yes') ? "Có mang theo vật nuôi (Cần báo phí phụ thu)" : "Không mang theo";
+            const msg = `[HẠ LINH HOTEL - ĐẶT PHÒNG NHANH]\n- Khách hàng: ${name}\n- Số điện thoại: ${phone}\n- Hạng phòng: ${room}\n- Vật nuôi: ${petStatusText}\n- Thời gian: Từ ${checkin} đến ${checkout}`;
+            
+            try {
+                navigator.clipboard.writeText(msg);
+            } catch (err) {
+                console.log("Trình duyệt không hỗ trợ sao chép tự động ngầm");
+            }
+            window.open(`https://zalo.me/0365203109?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+                
+        // Back to top logic chuẩn chỉ
+        const btt = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => { 
+            if(window.scrollY > 300) { 
+                btt.style.opacity = '1'; 
+                btt.style.pointerEvents = 'auto'; 
+            } else { 
+                btt.style.opacity = '0'; 
+                btt.style.pointerEvents = 'none'; 
+            } 
+        });
 
         // Tạo hiệu ứng sao lung linh & trăng bay mượt mà trên nền sáng
         const lunarContainer = document.getElementById('lunar-container');
@@ -870,22 +916,5 @@ window.addEventListener('scroll', () => {
             setTimeout(() => icon.remove(), 25000);
         }, 3000);
     </script>
-    
-<script>
-    // Logic xử lý Back to top ẩn hiện chuẩn chỉ
-    const btt = document.getElementById('backToTop');
-    if (btt) {
-        window.addEventListener('scroll', () => { 
-            if(window.scrollY > 300) { 
-                btt.style.opacity = '1'; 
-                btt.style.pointerEvents = 'auto'; 
-            } else { 
-                btt.style.opacity = '0'; 
-                btt.style.pointerEvents = 'none'; 
-            } 
-        });
-    }
-</script>
-    
 </body>
 </html>
