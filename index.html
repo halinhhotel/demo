@@ -270,7 +270,7 @@
             }
         }
         
-/* Dải xe tuần lộc + ông già Noel chạy vòng quanh mượt từ trái sang phải */
+/* Dải 3 slogan + SVG chạy vòng quanh liên tục từ trái sang phải */
 .santa-sleigh-bar {
     background: linear-gradient(90deg, #4c0519 0%, #881337 45%, #064e3b 100%);
     color: #fffbeb;
@@ -282,10 +282,14 @@
     display: flex;
     align-items: center;
     width: max-content;
-    animation: sleighLoopRight 20s linear infinite;
+    animation: sleighLoopRight 22s linear infinite;
     will-change: transform;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
+}
+
+.santa-sleigh-bar:hover .santa-sleigh-track {
+    animation-play-state: paused;
 }
 
 .santa-sleigh-group {
@@ -297,13 +301,20 @@
 .santa-sleigh-item {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    padding: 0 28px;
+    gap: 8px;
+    padding: 0 18px;
+}
+
+@media (min-width: 768px) {
+    .santa-sleigh-item {
+        gap: 10px;
+        padding: 0 28px;
+    }
 }
 
 .santa-sleigh-svg {
-    width: 44px;
-    height: 24px;
+    width: 42px;
+    height: 22px;
     flex-shrink: 0;
     filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.55));
 }
@@ -321,16 +332,14 @@
     letter-spacing: 0.02em;
 }
 
-/* Track gồm 4 cụm giống hệt nhau: trượt từ -25% sang 0% (đúng 1 cụm) là khít vòng tròn */
 @keyframes sleighLoopRight {
     0% {
-        transform: translate3d(-25%, 0, 0);
+        transform: translate3d(-50%, 0, 0);
     }
     100% {
         transform: translate3d(0%, 0, 0);
     }
 }
-
 @media (min-width: 768px) {
     .santa-sleigh-img {
         height: 26px;
@@ -409,40 +418,64 @@
     </div>
     
 <header class="sticky top-0 z-[100]">
-<div class="overflow-hidden santa-sleigh-bar py-1.5 text-xs md:text-sm font-bold select-none">
+<div class="overflow-hidden santa-sleigh-bar py-1.5 text-[11px] md:text-sm font-bold select-none">
     <div class="santa-sleigh-track whitespace-nowrap">
         <!-- Cụm 1 -->
         <div class="santa-sleigh-group">
+            <!-- Câu 1: Ông già Noel cưỡi xe tuần lộc -->
             <span class="santa-sleigh-item">
                 <svg class="santa-sleigh-svg" viewBox="0 0 120 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <!-- Dây cương nối tuần lộc với xe -->
                     <path d="M56 36 L76 30" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
-                    <!-- Xe trượt tuyết & Ông già Noel -->
                     <path d="M14 44 H54 C58 44 61 41 62 37" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
                     <path d="M20 44 V40 M48 44 V40" stroke="#fde047" stroke-width="2.5"/>
                     <path d="M18 28 H52 L47 40 H23 Z" fill="#ef4444"/>
                     <path d="M16 28 H54" stroke="#fef08a" stroke-width="2.5" stroke-linecap="round"/>
-                    <!-- Túi quà -->
                     <circle cx="25" cy="24" r="6.5" fill="#10b981"/>
                     <path d="M25 18 V24 M22 21 H28" stroke="#fde047" stroke-width="1.6"/>
-                    <!-- Ông già Noel -->
                     <circle cx="39" cy="22" r="5" fill="#fed7aa"/>
                     <path d="M35 24 C35 29 43 29 43 24 Z" fill="#ffffff"/>
                     <path d="M34 19 L40 12 L46 19 Z" fill="#dc2626"/>
                     <circle cx="46" cy="19" r="2.2" fill="#ffffff"/>
-                    <!-- Tuần lộc -->
                     <ellipse cx="86" cy="31" rx="11" ry="6.5" fill="#b45309"/>
                     <path d="M78 36 L75 45 M82 37 L81 45 M91 36 L94 45 M95 35 L98 45" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/>
                     <circle cx="98" cy="25" r="5" fill="#b45309"/>
                     <circle cx="102.5" cy="25" r="2.2" fill="#f43f5e"/>
-                    <!-- Sừng tuần lộc -->
                     <path d="M96 20 L93 13 M93 16 L90 15 M99 20 L102 13 M102 16 L105 15" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
                 </svg>
-                <span class="santa-sleigh-text">MỪNG GIÁNG SINH • HẠ LINH HOTEL BÃI SAU VŨNG TÀU</span>
+                <span class="santa-sleigh-text">MỪNG GIÁNG SINH AN LÀNH</span>
+            </span>
+
+            <!-- Câu 2: Gợi ý 1 - Hộp quà -->
+            <span class="santa-sleigh-item">
+                <svg class="santa-sleigh-svg" viewBox="0 0 120 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="34" y="22" width="52" height="28" rx="5" fill="#f43f5e"/>
+                    <rect x="30" y="15" width="60" height="9" rx="4" fill="#fb7185"/>
+                    <rect x="56" y="15" width="8" height="35" fill="#fde047"/>
+                    <path d="M60 15 C52 7 42 9 46 15 Z" fill="#fde047"/>
+                    <path d="M60 15 C68 7 78 9 74 15 Z" fill="#fde047"/>
+                    <circle cx="24" cy="18" r="2.5" fill="#fde047"/>
+                    <circle cx="96" cy="20" r="2.5" fill="#34d399"/>
+                </svg>
+                <span class="santa-sleigh-text">ĐẶT PHÒNG CUỐI NĂM NGAY</span>
+            </span>
+
+            <!-- Câu 3: Gợi ý 1 - Khách sạn có sao -->
+            <span class="santa-sleigh-item">
+                <svg class="santa-sleigh-svg" viewBox="0 0 120 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="36" y="18" width="48" height="32" rx="4" fill="#10b981"/>
+                    <rect x="44" y="25" width="8" height="7" rx="1.5" fill="#fef08a"/>
+                    <rect x="56" y="25" width="8" height="7" rx="1.5" fill="#fef08a"/>
+                    <rect x="68" y="25" width="8" height="7" rx="1.5" fill="#fef08a"/>
+                    <rect x="44" y="36" width="8" height="7" rx="1.5" fill="#fef08a"/>
+                    <rect x="68" y="36" width="8" height="7" rx="1.5" fill="#fef08a"/>
+                    <rect x="56" y="36" width="8" height="14" rx="1.5" fill="#fde047"/>
+                    <polygon points="60,5 62.5,10.5 68.5,11 64,15 65.5,21 60,17.8 54.5,21 56,15 51.5,11 57.5,10.5" fill="#fde047"/>
+                </svg>
+                <span class="santa-sleigh-text">HẠ LINH HOTEL VŨNG TÀU</span>
             </span>
         </div>
 
-        <!-- Cụm 2 -->
+        <!-- Cụm 2: bản sao y hệt Cụm 1 -->
         <div class="santa-sleigh-group" aria-hidden="true">
             <span class="santa-sleigh-item">
                 <svg class="santa-sleigh-svg" viewBox="0 0 120 60" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -463,57 +496,34 @@
                     <circle cx="102.5" cy="25" r="2.2" fill="#f43f5e"/>
                     <path d="M96 20 L93 13 M93 16 L90 15 M99 20 L102 13 M102 16 L105 15" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
                 </svg>
-                <span class="santa-sleigh-text">NGHỈ DƯỠNG ẤM ÁP CUỐI NĂM • ĐẶT PHÒNG NGAY</span>
+                <span class="santa-sleigh-text">MỪNG GIÁNG SINH AN LÀNH</span>
             </span>
-        </div>
 
-        <!-- Cụm 3 -->
-        <div class="santa-sleigh-group" aria-hidden="true">
             <span class="santa-sleigh-item">
                 <svg class="santa-sleigh-svg" viewBox="0 0 120 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M56 36 L76 30" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
-                    <path d="M14 44 H54 C58 44 61 41 62 37" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
-                    <path d="M20 44 V40 M48 44 V40" stroke="#fde047" stroke-width="2.5"/>
-                    <path d="M18 28 H52 L47 40 H23 Z" fill="#ef4444"/>
-                    <path d="M16 28 H54" stroke="#fef08a" stroke-width="2.5" stroke-linecap="round"/>
-                    <circle cx="25" cy="24" r="6.5" fill="#10b981"/>
-                    <path d="M25 18 V24 M22 21 H28" stroke="#fde047" stroke-width="1.6"/>
-                    <circle cx="39" cy="22" r="5" fill="#fed7aa"/>
-                    <path d="M35 24 C35 29 43 29 43 24 Z" fill="#ffffff"/>
-                    <path d="M34 19 L40 12 L46 19 Z" fill="#dc2626"/>
-                    <circle cx="46" cy="19" r="2.2" fill="#ffffff"/>
-                    <ellipse cx="86" cy="31" rx="11" ry="6.5" fill="#b45309"/>
-                    <path d="M78 36 L75 45 M82 37 L81 45 M91 36 L94 45 M95 35 L98 45" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/>
-                    <circle cx="98" cy="25" r="5" fill="#b45309"/>
-                    <circle cx="102.5" cy="25" r="2.2" fill="#f43f5e"/>
-                    <path d="M96 20 L93 13 M93 16 L90 15 M99 20 L102 13 M102 16 L105 15" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
+                    <rect x="34" y="22" width="52" height="28" rx="5" fill="#f43f5e"/>
+                    <rect x="30" y="15" width="60" height="9" rx="4" fill="#fb7185"/>
+                    <rect x="56" y="15" width="8" height="35" fill="#fde047"/>
+                    <path d="M60 15 C52 7 42 9 46 15 Z" fill="#fde047"/>
+                    <path d="M60 15 C68 7 78 9 74 15 Z" fill="#fde047"/>
+                    <circle cx="24" cy="18" r="2.5" fill="#fde047"/>
+                    <circle cx="96" cy="20" r="2.5" fill="#34d399"/>
                 </svg>
-                <span class="santa-sleigh-text">MỪNG GIÁNG SINH • HẠ LINH HOTEL BÃI SAU VŨNG TÀU</span>
+                <span class="santa-sleigh-text">ĐẶT PHÒNG CUỐI NĂM NGAY</span>
             </span>
-        </div>
 
-        <!-- Cụm 4 -->
-        <div class="santa-sleigh-group" aria-hidden="true">
             <span class="santa-sleigh-item">
                 <svg class="santa-sleigh-svg" viewBox="0 0 120 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M56 36 L76 30" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
-                    <path d="M14 44 H54 C58 44 61 41 62 37" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
-                    <path d="M20 44 V40 M48 44 V40" stroke="#fde047" stroke-width="2.5"/>
-                    <path d="M18 28 H52 L47 40 H23 Z" fill="#ef4444"/>
-                    <path d="M16 28 H54" stroke="#fef08a" stroke-width="2.5" stroke-linecap="round"/>
-                    <circle cx="25" cy="24" r="6.5" fill="#10b981"/>
-                    <path d="M25 18 V24 M22 21 H28" stroke="#fde047" stroke-width="1.6"/>
-                    <circle cx="39" cy="22" r="5" fill="#fed7aa"/>
-                    <path d="M35 24 C35 29 43 29 43 24 Z" fill="#ffffff"/>
-                    <path d="M34 19 L40 12 L46 19 Z" fill="#dc2626"/>
-                    <circle cx="46" cy="19" r="2.2" fill="#ffffff"/>
-                    <ellipse cx="86" cy="31" rx="11" ry="6.5" fill="#b45309"/>
-                    <path d="M78 36 L75 45 M82 37 L81 45 M91 36 L94 45 M95 35 L98 45" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/>
-                    <circle cx="98" cy="25" r="5" fill="#b45309"/>
-                    <circle cx="102.5" cy="25" r="2.2" fill="#f43f5e"/>
-                    <path d="M96 20 L93 13 M93 16 L90 15 M99 20 L102 13 M102 16 L105 15" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
+                    <rect x="36" y="18" width="48" height="32" rx="4" fill="#10b981"/>
+                    <rect x="44" y="25" width="8" height="7" rx="1.5" fill="#fef08a"/>
+                    <rect x="56" y="25" width="8" height="7" rx="1.5" fill="#fef08a"/>
+                    <rect x="68" y="25" width="8" height="7" rx="1.5" fill="#fef08a"/>
+                    <rect x="44" y="36" width="8" height="7" rx="1.5" fill="#fef08a"/>
+                    <rect x="68" y="36" width="8" height="7" rx="1.5" fill="#fef08a"/>
+                    <rect x="56" y="36" width="8" height="14" rx="1.5" fill="#fde047"/>
+                    <polygon points="60,5 62.5,10.5 68.5,11 64,15 65.5,21 60,17.8 54.5,21 56,15 51.5,11 57.5,10.5" fill="#fde047"/>
                 </svg>
-                <span class="santa-sleigh-text">NGHỈ DƯỠNG ẤM ÁP CUỐI NĂM • ĐẶT PHÒNG NGAY</span>
+                <span class="santa-sleigh-text">HẠ LINH HOTEL VŨNG TÀU</span>
             </span>
         </div>
     </div>
