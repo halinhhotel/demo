@@ -270,21 +270,44 @@
             }
         }
         
-/* Dải Ông già Noel chạy ngang mượt trên header, hạn chế nhấp nháy khi cuộn */
-        .santa-sleigh-track {
-            display: flex;
-            width: max-content;
-            animation: sleighGlide 22s linear infinite;
-            will-change: transform;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-            transform-style: preserve-3d;
-            contain: layout paint;
-        }
-        @keyframes sleighGlide {
-            0% { transform: translate3d(-50%, 0, 0); }
-            100% { transform: translate3d(0%, 0, 0); }
-        }
+/* Dải Ông già Noel cưỡi xe tuần lộc chạy vòng quanh mượt từ trái sang phải */
+.santa-sleigh-track {
+    display: flex;
+    width: max-content;
+    animation: sleighGlide 24s linear infinite;
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.santa-sleigh-group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.santa-sleigh-img {
+    height: 22px;
+    width: auto;
+    object-fit: contain;
+    display: inline-block;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+
+@media (min-width: 768px) {
+    .santa-sleigh-img {
+        height: 26px;
+    }
+}
+
+@keyframes sleighGlide {
+    0% {
+        transform: translate3d(-50%, 0, 0);
+    }
+    100% {
+        transform: translate3d(0%, 0, 0);
+    }
+}
     </style>
 </head>
 <body class="font-sans">
@@ -350,14 +373,31 @@
     
 <header class="sticky top-0 z-[100]">
         <!-- Dải Ông già Noel cố định trên đầu trang -->
-        <div class="overflow-hidden bg-gradient-to-r from-rose-900/95 via-red-800/95 to-emerald-900/95 text-amber-100 border-b border-amber-200/35 py-1.5 text-xs md:text-sm font-semibold select-none">
-            <div class="santa-sleigh-track whitespace-nowrap">
-                <span class="mx-6 inline-flex items-center gap-2">🦌🛷🎅🏻🎁🔔 <span>MỪNG GIÁNG SINH • HẠ LINH HOTEL BÃI SAU VŨNG TÀU</span></span>
-                <span class="mx-6 inline-flex items-center gap-2">🦌🛷🎅🏻🎄✨ <span>NGHỈ DƯỠNG ẤM ÁP CUỐI NĂM • ĐẶT PHÒNG NGAY</span></span>
-                <span class="mx-6 inline-flex items-center gap-2">🦌🛷🎅🏻🎁🔔 <span>MỪNG GIÁNG SINH • HẠ LINH HOTEL BÃI SAU VŨNG TÀU</span></span>
-                <span class="mx-6 inline-flex items-center gap-2">🦌🛷🎅🏻🎄✨ <span>NGHỈ DƯỠNG ẤM ÁP CUỐI NĂM • ĐẶT PHÒNG NGAY</span></span>
-            </div>
-        </div>
+<div class="santa-sleigh-track whitespace-nowrap">
+    <!-- Cụm 1 -->
+    <div class="santa-sleigh-group">
+        <span class="mx-6 inline-flex items-center gap-2.5">
+            <img src="./images/santa-sleigh.webp" alt="Ông già Noel cưỡi xe tuần lộc" class="santa-sleigh-img">
+            <span>MỪNG GIÁNG SINH • HẠ LINH HOTEL BÃI SAU VŨNG TÀU</span>
+        </span>
+        <span class="mx-6 inline-flex items-center gap-2.5">
+            <img src="./images/santa-sleigh.webp" alt="Ông già Noel cưỡi xe tuần lộc" class="santa-sleigh-img">
+            <span>NGHỈ DƯỠNG ẤM ÁP CUỐI NĂM • ĐẶT PHÒNG NGAY</span>
+        </span>
+    </div>
+
+    <!-- Cụm 2 (bản sao y hệt Cụm 1 để nối vòng không đứt quãng) -->
+    <div class="santa-sleigh-group" aria-hidden="true">
+        <span class="mx-6 inline-flex items-center gap-2.5">
+            <img src="./images/santa-sleigh.webp" alt="" class="santa-sleigh-img">
+            <span>MỪNG GIÁNG SINH • HẠ LINH HOTEL BÃI SAU VŨNG TÀU</span>
+        </span>
+        <span class="mx-6 inline-flex items-center gap-2.5">
+            <img src="./images/santa-sleigh.webp" alt="" class="santa-sleigh-img">
+            <span>NGHỈ DƯỠNG ẤM ÁP CUỐI NĂM • ĐẶT PHÒNG NGAY</span>
+        </span>
+    </div>
+</div>
 
         <!-- Thanh menu gương mờ đồng bộ -->
         <nav class="header-glass text-amber-50">
